@@ -76,6 +76,10 @@ label{font-weight:600;display:block}
 .vd{border-radius:16px;padding:16px 20px;margin-bottom:24px;color:#fff;background:#157246}
 .vd.near{background:#2a315f}.vd.mid{background:#8a5a00}
 .vd h2{margin:0 0 2px;font-size:26px}.vd p{margin:0;color:#e9ecff}
+.else{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+.else span{font-size:15px;margin-inline-end:4px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.btn.sm:hover{background:rgba(255,255,255,.22)}
 .top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
 @media(min-width:700px){.top{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.top{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
@@ -166,7 +170,12 @@ footer p{margin:6px 0}
   </section>
 
   <section id="res" data-p="find" hidden>
-    <div class="vd" id="vd"><h2 id="vh"></h2><p id="vp"></p></div>
+    <div class="vd" id="vd"><h2 id="vh"></h2><p id="vp"></p>
+      <div class="else" id="else" hidden><span>ما لقيتيه؟ انسخي صورتك وجربيها هنا:</span>
+        <button class="btn sm" id="copyc" type="button">نسخ الصورة</button>
+        <a class="btn sm" href="https://www.myfonts.com/pages/whatthefont" target="_blank" rel="noopener">WhatTheFont</a>
+        <a class="btn sm" href="https://www.whatfontis.com/" target="_blank" rel="noopener">WhatFontIs</a>
+      </div></div>
     <div class="best panel">
       <div class="binfo">
         <p class="nm" id="bn"></p>
@@ -560,17 +569,38 @@ function small(cv,f,sig){ // the same letters drawn as small (and as soft) as in
   x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.imageSmoothingQuality='high';if(sig>.05)x.filter='blur('+sig+'px)';
   x.drawImage(s,0,0,o.width,o.height);return o;
 }
-const MODE={cs:64,lex:1,small:1,blur:0,units:.6,near:30,nearEn:50};
+const MODE={kash:1,kcap:1.2,kneed:3.5,cs:64,lex:1,small:1,blur:0,units:.6,near:30,nearEn:50};
 function despeck(I){ // drop lone dots of noise
   const{w,h,m}=I,o=new Uint8Array(m);
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!m[i])continue;const k=m[i-1]+m[i+1]+m[i-w]+m[i+w]+m[i-w-1]+m[i-w+1]+m[i+w-1]+m[i+w+1];if(k<2)o[i]=0}
   I.m=o;return I;
 }
+/* kashida: long flat strokes on the baseline between letters (ـــ) are shortened the same way in the picture and in every font,
+   so a stretched word still matches the font drawn without them */
+function dekash(I,b,need){ // need: only when there is a real kashida (longer than any normal join)
+  const{w,m}=I,runs=[];let rs=[];
+  const col=x=>{const r=[];let s=-1;for(let y=b.y;y<b.y+b.h;y++){const v=m[y*w+x];if(v&&s<0)s=y;if(!v&&s>=0){r.push([s,y-1]);s=-1}}if(s>=0)r.push([s,b.y+b.h-1]);return r};
+  const rows=new Uint32Array(b.h);
+  for(let x=b.x;x<b.x+b.w;x++){const r=col(x);runs.push(r);for(const[a,c]of r){rs.push(c-a+1);for(let y=a;y<=c;y++)rows[y-b.y]++}}
+  if(rs.length<10)return null;rs.sort((p,q)=>p-q);const st=Math.max(1,rs[Math.floor(rs.length*.4)]);
+  let base=0;for(let y=1;y<b.h;y++)if(rows[y]>rows[base])base=y;base+=b.y;
+  const lo=base-1.6*st,hi=base+1.6*st,cap=Math.max(2,Math.round(MODE.kcap*st));
+  const flat=runs.map(r=>r.length===1&&r[0][1]-r[0][0]+1<=1.7*st&&r[0][1]>=lo&&r[0][0]<=hi);
+  if(need){let mx=0;for(let x=0;x<b.w;){if(!flat[x]){x++;continue}let e=x;while(e<b.w&&flat[e])e++;if(x>0&&e<b.w)mx=Math.max(mx,e-x);x=e}if(mx<MODE.kneed*st)return null}
+  const keep=new Uint8Array(b.w).fill(1);let cut=0;
+  for(let x=0;x<b.w;){if(!flat[x]){x++;continue}let e=x;while(e<b.w&&flat[e])e++;
+    const L=e-x;if(x>0&&e<b.w&&L>cap){const a=x+Math.floor(cap/2),z=e-Math.ceil(cap/2);for(let q=a;q<z;q++){keep[q]=0;cut++}}x=e}
+  if(cut<Math.max(2,st))return null;
+  const W2=b.w-cut,o=new Uint8Array(W2*b.h);let X=0;
+  for(let x=0;x<b.w;x++){if(!keep[x])continue;for(let y=0;y<b.h;y++)o[y*W2+X]=m[(y+b.y)*w+x+b.x];X++}
+  return{w:W2,h:b.h,m:o};
+}
 function feat(cv,n,ref,lo){ // ref: target features, so sizes match; lo: quick first look only
   let I=ink(cv);if(!ref)despeck(I);let b=box(I);if(!b)return null;
   if(MODE.small&&ref&&ref.bh<100){const f=ref.bh/b.h;if(f<.85){cv=small(cv,f,ref.sig||0);I=ink(cv);b=box(I);if(!b)return null}}
   if(!ref){const a=skew(I,b);if(Math.abs(a)>.006){const m=maskCanvas(I,b),r=mk(b.w*Math.abs(Math.cos(a))+b.h*Math.abs(Math.sin(a))+8,b.w*Math.abs(Math.sin(a))+b.h*Math.abs(Math.cos(a))+8),x=r.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height);x.translate(r.width/2,r.height/2);x.rotate(-a);x.drawImage(m,-b.w/2,-b.h/2);I=ink(r);b=box(I);if(!b)return null}}
-  const F=part(I,b,48,ref?.W);F.bh=b.h;if(!ref)F.ew=edgeW(cv,I);
+  const I0=I;let kd=0;if(MODE.kash&&LANG!=='en'&&(!ref||ref.kash)){const k=dekash(I,b,!ref);if(k){const kb=box(k);if(kb){I=k;b=kb;kd=1}}}
+  const F=part(I,b,48,ref?.W);F.bh=b.h;if(!ref){F.ew=edgeW(cv,I0);F.kash=kd}
   if(lo)return F;
   F.hi=part(I,b,72,ref?.hi.W);
   const ws=words(I,b,n);
@@ -748,7 +778,7 @@ function verdict(L){
   else if(same){$('#vh').textContent='لقيته! هذا نفس الخط بالضبط';$('#vp').textContent=a.n+where(a)+' · '+(WN[a.w]||a.w)}
   else if(likely){$('#vh').textContent='غالبًا هذا هو الخط';$('#vp').textContent=a.n+where(a)+' · '+(WN[a.w]||a.w)}
   else{$('#vh').textContent='ما لقيت نفس الخط بالضبط';$('#vp').textContent='هذي أقرب الخطوط له. إذا عندك الخط في جهازك أضيفي خطوط جهازك وابحثي مرة ثانية.'}
-  last.same=same;last.likely=likely;
+  last.same=same;last.likely=likely;$('#else').hidden=same;$('#copyc').textContent='نسخ الصورة';
 }
 function thumb(v,H){const m=v.C.m,c=mk(m.width*H/m.height,H);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return c}
 const pct=v=>Math.max(0,Math.round(v.s*100))+'٪';
@@ -827,9 +857,13 @@ async function addMine(){
   const test=[...new Set(VAR.ar.filter(v=>v.g==='dev').map(v=>v.n))];let ok=0;
   await pool(test,8,async n=>{const v=VAR.ar.find(q=>q.n===n&&q.g==='dev'),f=await dface(v),y=f&&hasAll(f,v.w,v.it,'ابجد هوز');if(!y)VAR.ar=VAR.ar.filter(q=>q.n!==n||q.g!=='dev');else ok++});
   VARS=VAR[LANG];mine=1;localStorage.setItem('ff-mine','1');
-  $('#mine').textContent='✓ خطوط جهازك مضافة ('+ok+' عربي، '+fams.en.size+' إنجليزي)';$('#mine').disabled=true;
+  $('#mine').textContent='✓ خطوط جهازك مضافة دايمًا ('+ok+' عربي، '+fams.en.size+' إنجليزي)';$('#mine').disabled=true;
 }
 $('#mine').addEventListener('click',()=>addMine());
+$('#copyc').addEventListener('click',async()=>{
+  try{const b=await new Promise(r=>last.cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#copyc').textContent='✓ انتسخت، الصقيها هناك'}
+  catch(e){$('#copyc').textContent='ما قدرت أنسخ، خذي لقطة شاشة'}
+});
 let CATALOG=null,LOCAL=null;
 const localFonts=()=>LOCAL||(LOCAL=queryLocalFonts().catch(e=>{LOCAL=null;throw e}));
 /* the font file's own information: name table (designer, vendor, license, website) */
