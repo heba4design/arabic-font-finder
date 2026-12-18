@@ -4,34 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وش هذا الخط؟</title>
-<meta name="claude:search" content="A tool for finding which Arabic font is used in an image. The visitor uploads a picture, drags to select the words, types the same text, and the page draws it in about forty-five free Google Arabic fonts and ranks them by visual similarity, with side-by-side and overlay views and links to each font. Arabic, right-to-left, deep blue header with saffron accents. A font identifier similar to WhatFontIs, for Arabic.">
+<meta name="claude:search" content="A tool for finding which Arabic or English font is used in an image, plus a directory of Arabic fonts. The visitor uploads a picture, drags to select the words and types them; the page draws the text in hundreds of free Arabic fonts (Google Fonts, KACST, Arabeyes and others) or in about 1,800 free Latin Google fonts, and fonts installed with Windows or macOS, with an Arabic/English switch, ranks them by visual similarity, says whether it found the exact font, and shows each font's source, license for personal and commercial use, and price. Arabic, right-to-left, deep blue header with saffron accents. A font identifier similar to WhatFontIs, for Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1230);--ink:light-dark(#11152e,#eceefa);--mut:light-dark(#5a607c,#a9aecb);--line:light-dark(#e1e4ee,#28305e);--card:light-dark(#f3f5fb,#151b45);--lap:#1c38b0;--sun:#ffb703;--pink:#e5386d}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1230);--ink:light-dark(#11152e,#eceefa);--mut:light-dark(#5a607c,#a9aecb);--line:light-dark(#e1e4ee,#28305e);--card:light-dark(#f3f5fb,#151b45);--lap:#1c38b0;--lap2:light-dark(#1c38b0,#8ea2ff);--sun:#ffb703;--ok:light-dark(#137a46,#5fd69a);--no:light-dark(#c0263f,#ff7d93)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--lap);color:#fff;padding:28px 0 26px}
+header{background:var(--lap);color:#fff;padding:24px 0 22px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 h1{font:700 clamp(36px,6vw,52px)/1.05 "Reem Kufi",sans-serif;margin:0 0 10px}
 header p{margin:0;max-width:62ch;color:#dfe4ff}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff1a}
 h2{font:700 26px/1.2 "Reem Kufi",sans-serif;margin:0 0 14px}
 .tool{display:grid;gap:22px;padding:24px 0 8px}
 @media(min-width:860px){.tool{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:10px;background:var(--card);position:relative}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:10px;background:var(--card)}
 .drop.on{border-color:var(--sun)}
 #stage{display:block;width:100%;height:auto;border-radius:8px;cursor:crosshair;touch-action:none;background:#fff}
 .bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .hint{color:var(--mut);font-size:14px;margin:0}
 .btn{min-height:44px;border-radius:10px;padding:0 18px;font:600 16px "IBM Plex Sans Arabic",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn.go{background:var(--sun);border-color:var(--sun);color:#11152e;font-size:18px;width:100%;justify-content:center;min-height:52px}
+.btn.pri{background:var(--lap);border-color:var(--lap);color:#fff}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn:focus-visible,input:focus-visible,#stage:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,#stage:focus-visible,.row:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 label{font-weight:600;display:block;margin-bottom:6px}
 #txt{width:100%;font:24px/1.4 "IBM Plex Sans Arabic",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.seg button.on{background:var(--lap);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--sun)}
 .side{display:flex;flex-direction:column;gap:6px}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
 .prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
@@ -40,43 +49,83 @@ label{font-weight:600;display:block;margin-bottom:6px}
 .tips ul{margin:6px 0 0;padding-inline-start:20px}
 .tips li{margin:3px 0}
 #res{padding:26px 0 10px}
-.vd{border-radius:16px;padding:16px 18px;margin-bottom:16px;color:#fff;background:#1d7a4c}.vd.near{background:#11152e}.vd h2{margin:0 0 4px;font-size:28px}.vd p{margin:0;color:#e9ecff}
+.trust{font-size:13px;color:var(--mut);margin:8px 0 0}
+.sub3{font:600 17px/1.3 "IBM Plex Sans Arabic",sans-serif;margin:18px 0 10px}
+.top5{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(10.5em,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:16px}
+.card{scroll-snap-align:start;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);cursor:pointer;text-align:start;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.card.sel{border-color:var(--sun)}
+.card .im{background:#fff;border-radius:8px;height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+.card canvas{max-width:100%;max-height:52px}
+.card b{font-size:15px;line-height:1.3}
+.band{font-size:13px;font-weight:600;color:var(--lap2)}
+.nf{margin-top:16px;padding:16px 18px;border-radius:16px;border:2px dashed var(--line)}
+.nf p{margin:6px 0 12px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chips button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vd{border-radius:16px;padding:16px 18px;margin-bottom:16px;color:#fff;background:#157246}
+.vd.near{background:#11152e}.vd.mid{background:#8a5a00}
+:root:not([data-theme=light]) .vd.near{background:light-dark(#11152e,#232b63)}
+.vd h2{margin:0 0 4px;font-size:28px}.vd p{margin:0;color:#e9ecff}
 .best{display:grid;gap:18px;background:var(--card);border-radius:16px;padding:18px;border-inline-start:6px solid var(--sun)}
-@media(min-width:860px){.best{grid-template-columns:minmax(0,15em) minmax(0,1fr)}}
+@media(min-width:900px){.best{grid-template-columns:minmax(0,19em) minmax(0,1fr)}}
 .best .nm{font:700 30px/1.15 "Reem Kufi",sans-serif;margin:0}
-.best .pc{font:700 44px/1 "Reem Kufi",sans-serif;color:var(--lap);margin:10px 0 2px}
-:root:not([data-theme=light]) .best .pc{color:light-dark(var(--lap),#8ea2ff)}
+.best .pc{font:700 44px/1 "Reem Kufi",sans-serif;color:var(--lap2);margin:10px 0 2px}
 .meta{color:var(--mut);font-size:14px}
-.views{display:grid;gap:10px}
+dl.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:14px 0 8px;font-size:15px}
+dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600}
+.y{color:var(--ok)}.n{color:var(--no)}
+.note{font-size:14px;color:var(--mut);margin:6px 0 12px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.views{display:grid;gap:10px;align-content:start}
 .view{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}
 .view b{font-size:14px;color:var(--mut);font-weight:600}
-.view .box{background:#fff;border-radius:8px;padding:8px;overflow:hidden;display:flex;justify-content:flex-start}
+.view .box{background:#fff;border-radius:8px;padding:8px;overflow:hidden;display:flex}
 .view canvas{display:block;height:72px;width:auto;max-width:100%;object-fit:contain}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
 .list{margin-top:18px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,11em) 7.5em;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,13em) 7.5em;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
 .row:hover,.row.sel{background:var(--card)}
 .row .r{color:var(--mut);font-weight:600}
 .row .s{font-size:34px;line-height:1.35;white-space:nowrap;overflow:hidden}
 .row .m b{display:block;font-weight:600}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-start:4px;color:var(--mut);font-weight:400}
 .pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
-.pbar i{display:block;height:100%;background:var(--lap)}
-:root:not([data-theme=light]) .pbar i{background:light-dark(var(--lap),#8ea2ff)}
+.pbar i{display:block;height:100%;background:var(--lap2)}
+#more{margin:14px auto 0;display:flex}
 @media(max-width:600px){.row{grid-template-columns:2em minmax(0,1fr) 5.5em;grid-template-areas:"r s s" "r m p"}.row .r{grid-area:r}.row .s{grid-area:s}.row .m{grid-area:m}.row .p{grid-area:p}}
+#dir{padding:34px 0 10px}
+.dirbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.dirbar input,.dirbar select{min-height:44px;font:16px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
+.dirbar input{flex:1 1 16em}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 14px}
+.stats div{font-size:14px;color:var(--mut)}.stats b{display:block;font:700 30px/1.1 "Reem Kufi",sans-serif;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td .fn{font-weight:600}td .sub{display:block;color:var(--mut);font-size:13px}
+td a{font-weight:600;color:var(--lap2)}
+.scroll{overflow-x:auto}
 footer{margin-top:30px;background:var(--lap);color:#e6e9ff;padding:22px 0;font-size:15px}
 footer a{color:#fff;font-weight:600}
+footer p{margin:6px 0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>وش هذا الخط؟</h1>
-  <p>ارفعي صورة، حدّدي الكلمة بالسحب، واكتبيها. نرسم نفس الكلام بأكثر من ٤٠ خط عربي مجاني من Google Fonts ونرتّبها من الأقرب لصورتك.</p>
+  <div>
+    <h1>وش هذا الخط؟</h1>
+    <p>ارفعي صورة وحدّدي الكلام، ونقارنه بمئات الخطوط العربية وأكثر من 1200 خط إنجليزي وخطوط ويندوز وماك. نقول لك إذا لقينا نفس الخط، ومن وين تحملينه، وهل استخدامه التجاري مسموح، وكم سعره.</p>
+  </div>
+  <nav><a href="#top">البحث بالصورة</a><a href="#dir">دليل الخطوط</a><a href="https://github.com/heba4design/arabic-font-finder" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <section class="tool">
     <div>
       <div class="drop" id="drop">
@@ -88,20 +137,24 @@ footer a{color:#fff;font-weight:600}
         <button class="btn" id="all" type="button">تحديد الصورة كلها</button>
         <p class="hint">أو اسحبي الصورة هنا، أو الصقيها بـ Ctrl+V</p>
       </div>
-      <p class="hint" id="demo" hidden>المثال الحالي صورة مكتوبة بخط «عارف رقعة»، ارفعي صورتك مكانها.</p>
+      <p class="hint" id="demo" hidden></p>
+      <p class="trust">صورتك ما تطلع من جهازك · بلا تسجيل وبلا حد للبحث · <span id="cnt">مئات الخطوط</span></p>
     </div>
 
     <div class="side">
-      <label for="txt">اكتبي الكلام اللي في الجزء المحدد</label>
+      <div class="seg" role="group" aria-label="لغة الخط"><button type="button" class="on" data-l="ar" aria-pressed="true">خط عربي</button><button type="button" data-l="en" aria-pressed="false">خط إنجليزي</button></div>
+      <label for="txt">الكلام اللي في الجزء المحدد</label>
       <input id="txt" type="text" dir="rtl" autocomplete="off" placeholder="مثل: حروف عربية">
+      <p class="hint" id="ocr" aria-live="polite">نقرأ النص من الصورة تلقائيًا، وأنتِ تأكدي منه.</p>
       <button class="btn go" id="go" type="button">قارني الخطوط</button>
       <div class="prog"><i id="pg"></i></div>
       <p id="msg" aria-live="polite"></p>
       <div class="tips"><b>عشان تطلع النتيجة أدق</b>
         <ul>
           <li>حدّدي كلمة أو سطر واحد فقط، بدون صور أو زخارف حوله.</li>
-          <li>اكتبي الحروف نفسها بالضبط، ومعها التشكيل إذا كان ظاهر.</li>
-          <li>الصورة تكون مستقيمة وواضحة، والخلفية لونها واحد.</li>
+          <li>تأكدي إن النص المكتوب نفس حروف الصورة بالضبط، ومعه التشكيل إذا كان ظاهر.</li>
+          <li>إذا الصورة فيها أكثر من خط، حدّدي كل واحد لحاله.</li>
+          <li>الصورة تكون واضحة، والميلان البسيط نعدّله تلقائيًا.</li>
         </ul>
       </div>
     </div>
@@ -109,13 +162,18 @@ footer a{color:#fff;font-weight:600}
 
   <section id="res" hidden>
     <div class="vd" id="vd"><h2 id="vh"></h2><p id="vp"></p></div>
+    <h3 class="sub3">أقرب خمسة خطوط، اضغطي أي واحد لمقارنته</h3>
+    <div class="top5" id="top5"></div>
     <div class="best">
       <div>
         <p class="nm" id="bn"></p>
         <div class="meta" id="bm"></div>
         <p class="pc" id="bp"></p>
-        <div class="meta">تشابه</div>
-        <p style="margin:14px 0 0"><a class="btn" id="bl" href="#" target="_blank" rel="noopener">صفحة الخط وتحميله</a></p>
+        <div class="meta" id="bpn">تشابه مع صورتك</div>
+        <dl class="info" id="bi"></dl>
+        <p class="note" id="bnote"></p>
+        <div class="links" id="blinks"></div>
+        <button class="btn" id="nope" type="button" style="margin-top:10px">مو هذا الخط</button>
       </div>
       <div class="views">
         <div class="view"><b>صورتك</b><div class="box" id="vt"></div></div>
@@ -124,49 +182,91 @@ footer a{color:#fff;font-weight:600}
         <div class="key"><span><i style="background:#11152e"></i>متطابق</span><span><i style="background:#e5386d"></i>في صورتك فقط</span><span><i style="background:#4f6cff"></i>في الخط فقط</span></div>
       </div>
     </div>
+    <div class="nf" id="nf" hidden>
+      <b>ما لقيتي خطك؟</b>
+      <p>غالبًا الخط مدفوع أو مصمم خاص. انسخي الجزء المحدد وجرّبيه في هذي المواقع، فيها خطوط مدفوعة كثيرة، وفي Reddit ناس يتعرفون على الخطوط.</p>
+      <div class="links"><button class="btn pri" id="copyc" type="button">نسخ الجزء المحدد</button>
+        <a class="btn" href="https://www.whatfontis.com/" target="_blank" rel="noopener">WhatFontIs</a>
+        <a class="btn" href="https://www.myfonts.com/pages/whatthefont" target="_blank" rel="noopener">WhatTheFont</a>
+        <a class="btn" href="https://www.reddit.com/r/identifythisfont/" target="_blank" rel="noopener">r/identifythisfont</a></div>
+    </div>
+    <h3 class="sub3">كل الخطوط من الأقرب</h3>
+    <div class="chips" id="chips" role="group" aria-label="نوع الخط"></div>
     <div class="list" id="list"></div>
+    <button class="btn" id="more" type="button" hidden>عرض كل الخطوط</button>
+  </section>
+
+  <section id="dir">
+    <h2 id="dh">دليل الخطوط العربية</h2>
+    <div class="stats" id="stats"></div>
+    <div class="dirbar">
+      <input id="q" type="search" placeholder="ابحثي باسم الخط أو المصمم" aria-label="بحث في الدليل">
+      <select id="fp" aria-label="السعر"><option value="">كل الخطوط</option><option value="free">مجانية</option><option value="paid">مدفوعة</option><option value="sys">مع ويندوز أو ماك</option></select>
+      <select id="fc" aria-label="النوع"><option value="">كل الأنواع</option></select>
+      <select id="fu" aria-label="الاستخدام"><option value="">أي استخدام</option><option value="com">مسموح تجاريًا مجانًا</option></select>
+    </div>
+    <div class="scroll"><table class="stack" id="dt"><thead><tr><th>الخط</th><th>النوع</th><th>شخصي</th><th>تجاري</th><th>السعر</th><th>المصدر</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" id="dnote">الأسعار من مواقع أصحابها وقت جمعها، وقد تتغير. تأكدي من صفحة الخط قبل الشراء.</p>
   </section>
 </main>
 
 <footer><div class="wrap">
-  الأداة تقارن مع الخطوط المجانية في Google Fonts فقط. إذا الخط تجاري أو ما طلع هنا، جرّبي
+  <p>البحث بالصورة يقارن مع الخطوط اللي ملفاتها متاحة: المجانية، وخطوط ويندوز أو ماك المثبتة في جهازك. الخطوط المدفوعة تلقينها في الدليل بأسعارها، ولمطابقتها بالصورة جرّبي
   <a href="https://www.whatfontis.com/" target="_blank" rel="noopener">WhatFontIs</a> أو
-  <a href="https://www.fontsquirrel.com/matcherator" target="_blank" rel="noopener">Font Squirrel Matcherator</a>،
-  يقارنون مع آلاف الخطوط المدفوعة.
+  <a href="https://www.myfonts.com/pages/whatthefont" target="_blank" rel="noopener">WhatTheFont</a> أو
+  <a href="https://www.fontsquirrel.com/matcherator" target="_blank" rel="noopener">Font Squirrel Matcherator</a>.</p>
+  <p>ملفات الخطوط المجانية المستضافة هنا ورخصها في <a href="https://github.com/heba4design/arabic-font-finder/tree/main/fonts" target="_blank" rel="noopener">مجلد الخطوط</a>.</p>
 </div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const FONTS=[
- ['Amiri','naskh',[400,700]],['Noto Naskh Arabic','naskh',[400,700]],['Scheherazade New','naskh',[400,700]],['Lateef','naskh',[400,700]],
- ['Markazi Text','naskh',[400,700]],['Harmattan','naskh',[400,700]],['Mirza','naskh',[400,700]],['Ruwudu','naskh',[400,700]],
- ['Reem Kufi','kufi',[400,700]],['Reem Kufi Fun','kufi',[400,700]],['Noto Kufi Arabic','kufi',[400,800]],['Kufam','kufi',[400,800]],
- ['Qahiri','kufi',[400]],['El Messiri','kufi',[400,700]],['Changa','kufi',[300,700]],
- ['Aref Ruqaa','ruqaa',[400,700]],
- ['Noto Nastaliq Urdu','nast',[400,700]],['Gulzar','nast',[400]],
- ['Alkalami','hand',[400]],['Marhey','hand',[400,700]],['Vibes','hand',[400]],
- ['Cairo','sans',[300,600,900]],['Cairo Play','sans',[400,800]],['Tajawal','sans',[300,500,800]],['Almarai','sans',[300,700,800]],
- ['IBM Plex Sans Arabic','sans',[300,500,700]],['Noto Sans Arabic','sans',[300,500,800]],['Mada','sans',[300,500,900]],
- ['Readex Pro','sans',[300,700]],['Rubik','sans',[400,800]],['Alexandria','sans',[300,700]],['Vazirmatn','sans',[300,700]],
- ['Zain','sans',[300,800]],['Beiruti','sans',[300,800]],['Baloo Bhaijaan 2','sans',[400,800]],['Lemonada','sans',[400,700]],
- ['Playpen Sans Arabic','sans',[300,700]],
- ['Rakkas','disp',[400]],['Lalezar','disp',[400]],['Katibeh','disp',[400]],['Jomhuria','disp',[400]],['Blaka','disp',[400]],['Badeen Display','disp',[400]]
+const CAT={naskh:'نسخ',kufi:'كوفي',ruqaa:'رقعة',thuluth:'ثلث',diwani:'ديواني',nast:'نستعليق',maghribi:'مغربي',hand:'يدوي',sans:'حديث',serif:'حديث بزوائد',disp:'عناوين',mono:'ثابت العرض'};
+const WN={100:'رفيع جدًا',200:'رفيع',300:'خفيف',400:'عادي',500:'متوسط',600:'نص عريض',700:'عريض',800:'عريض جدًا',900:'أسود',1000:'أسود'};
+const GPL='مجاني ومسموح تجاريًا في التصاميم والمطبوعات. إذا عدّلتي ملف الخط أو وزّعتيه يبقى بنفس الرخصة.';
+const SRC={
+  google:{tag:'Google',by:'Google Fonts',lic:'OFL',pers:1,com:1,price:'مجاني',note:'مجاني للاستخدام الشخصي والتجاري، ويُسمح بتضمينه في المواقع والتطبيقات وتعديله.'},
+  kacst:{tag:'كاكست',by:'مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)',url:'https://packages.debian.org/sid/fonts-kacst',lic:'GPL 2',licf:'fonts/licenses/KACST-LICENSE.txt',pers:1,com:1,price:'مجاني',note:GPL},
+  arabeyes:{tag:'Arabeyes',by:'مشروع عرب آيز Arabeyes',url:'https://packages.debian.org/sid/fonts-arabeyes',lic:'GPL 2',licf:'fonts/licenses/Arabeyes-GPL2.txt',pers:1,com:1,price:'مجاني',note:GPL},
+  farsiweb:{tag:'FarsiWeb',by:'FarsiWeb',url:'https://packages.debian.org/sid/fonts-farsiweb',lic:'GPL 2',licf:'fonts/licenses/FarsiWeb-GPL2.txt',pers:1,com:1,price:'مجاني',note:GPL},
+  rasti:{tag:'مجاني',by:'صابر راستي كردار',pers:1,com:1,price:'مجاني',note:'مجاني للاستخدام الشخصي والتجاري، ومسموح تضمينه في المواقع.'},
+  alif:{tag:'مجاني',by:'خالد حسني (Alif Type)',lic:'AGPL 3',pers:1,com:1,price:'مجاني',note:'مجاني ومسموح تجاريًا في التصاميم. إذا عدّلتي ملف الخط أو وزّعتيه يبقى بنفس الرخصة.'},
+  extra:{tag:'مجاني',pers:1,price:'مجاني'},
+  win:{tag:'ويندوز',by:'يأتي مع ويندوز',lic:'مع النظام',pers:1,com:1,price:'مع ويندوز',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن ما يجوز نشر ملف الخط أو رفعه في موقع. لاستخدامه في موقع أو تطبيق يُشترى ترخيص من صاحبه.'},
+  mac:{tag:'ماك',by:'يأتي مع ماك',lic:'مع النظام',pers:1,com:1,price:'مع ماك',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن ما يجوز نشر ملف الخط أو رفعه في موقع.'}
+};
+const RASTI={Sahel:['https://github.com/rastikerdar/sahel-font','OFL','Sahel'],Samim:['https://github.com/rastikerdar/samim-font','OFL','Samim'],Shabnam:['https://github.com/rastikerdar/shabnam-font','OFL','Shabnam'],Gandom:['https://github.com/rastikerdar/gandom-font','OFL','Gandom'],Tanha:['https://github.com/rastikerdar/tanha-font','Apache 2 وملكية عامة','Tanha'],Nahid:['https://github.com/rastikerdar/nahid-font','Apache 2 وملكية عامة','Nahid']};
+const ALIF={Raqq:['https://github.com/aliftype/raqq','Raqq-AGPL3','ruqaa'],'Rana Kufi':['https://github.com/aliftype/rana-kufi','RanaKufi-AGPL3','kufi']};
+const KCAT={KacstArt:'disp',KacstBook:'naskh',KacstDecorative:'disp',KacstDigital:'disp',KacstFarsi:'naskh',KacstLetter:'naskh',KacstNaskh:'naskh',KacstOffice:'sans',KacstPen:'hand',KacstPoster:'disp',KacstQurn:'naskh',KacstScreen:'sans',KacstTitle:'disp',KacstTitleL:'disp',Homa:'naskh',Nazli:'naskh',Titr:'disp'};
+const SYS=[
+ ['Arial','win','sans'],['Tahoma','win','sans'],['Times New Roman','win','naskh'],['Segoe UI','win','sans'],['Courier New','win','mono'],['Microsoft Sans Serif','win','sans'],
+ ['Traditional Arabic','win','naskh'],['Simplified Arabic','win','naskh'],['Simplified Arabic Fixed','win','mono'],['Arabic Typesetting','win','naskh'],['Sakkal Majalla','win','naskh'],
+ ['Aldhabi','win','nast'],['Andalus','win','maghribi'],['Urdu Typesetting','win','nast'],['Microsoft Uighur','win','naskh'],['Arial Unicode MS','win','sans'],
+ ['Geeza Pro','mac','sans'],['SF Arabic','mac','sans'],['Baghdad','mac','naskh'],['Al Bayan','mac','naskh'],['Damascus','mac','sans'],['Diwan Kufi','mac','kufi'],['Diwan Thuluth','mac','thuluth'],
+ ['Farah','mac','hand'],['Farisi','mac','nast'],['KufiStandardGK','mac','kufi'],['Mishafi','mac','naskh'],['Muna','mac','sans'],['Nadeem','mac','naskh'],['Sana','mac','disp'],
+ ['Waseem','mac','naskh'],['Al Nile','mac','naskh'],['Al Tarikh','mac','naskh'],['Beirut','mac','disp'],['DecoType Naskh','mac','naskh'],['Kufi Standard GK','mac','kufi']
 ];
-const CAT={naskh:'نسخ',kufi:'كوفي',ruqaa:'رقعة',nast:'نستعليق',hand:'يدوي',sans:'حديث',disp:'عناوين'};
-const WN={300:'خفيف',400:'عادي',500:'متوسط',600:'نص عريض',700:'عريض',800:'عريض جدًا',900:'أسود'};
+const SYS_EN=[
+ ...['Arial','Arial Black','Arial Narrow','Bahnschrift','Calibri','Cambria','Candara','Cascadia Code','Comic Sans MS','Consolas','Constantia','Corbel','Courier New','Ebrima','Franklin Gothic Medium','Gabriola','Gadugi','Georgia','Impact','Ink Free','Javanese Text','Leelawadee UI','Lucida Console','Lucida Sans Unicode','MV Boli','Microsoft Sans Serif','Nirmala UI','Palatino Linotype','Segoe Print','Segoe Script','Segoe UI','Segoe UI Black','Sitka Text','Sylfaen','Tahoma','Times New Roman','Trebuchet MS','Verdana','Agency FB','Algerian','Baskerville Old Face','Bauhaus 93','Bell MT','Berlin Sans FB','Bernard MT Condensed','Blackadder ITC','Bodoni MT','Book Antiqua','Bookman Old Style','Bradley Hand ITC','Britannic Bold','Broadway','Brush Script MT','Calisto MT','Castellar','Centaur','Century','Century Gothic','Century Schoolbook','Chiller','Colonna MT','Cooper Black','Copperplate Gothic Bold','Curlz MT','Edwardian Script ITC','Elephant','Engravers MT','Eras Medium ITC','Felix Titling','Footlight MT Light','Forte','Freestyle Script','French Script MT','Garamond','Gigi','Gill Sans MT','Gloucester MT Extra Condensed','Goudy Old Style','Haettenschweiler','Harlow Solid Italic','Harrington','High Tower Text','Imprint MT Shadow','Informal Roman','Jokerman','Juice ITC','Kristen ITC','Kunstler Script','Lucida Bright','Lucida Calligraphy','Lucida Fax','Lucida Handwriting','Magneto','Maiandra GD','Matura MT Script Capitals','Mistral','Modern No. 20','Monotype Corsiva','Niagara Solid','OCR A Extended','Old English Text MT','Onyx','Palace Script MT','Papyrus','Parchment','Perpetua','Playbill','Poor Richard','Pristina','Rage Italic','Ravie','Rockwell','Script MT Bold','Showcard Gothic','Snap ITC','Stencil','Tempus Sans ITC','Tw Cen MT','Viner Hand ITC','Vivaldi','Vladimir Script','Wide Latin'].map(n=>[n,'win']),
+ ...['Helvetica','Helvetica Neue','Avenir','Avenir Next','Futura','Gill Sans','Optima','Didot','Baskerville','Big Caslon','Bodoni 72','Charter','Cochin','Copperplate','Hoefler Text','Palatino','American Typewriter','Chalkboard','Chalkboard SE','Marker Felt','Noteworthy','SignPainter','Snell Roundhand','Zapfino','Menlo','Monaco','SF Pro','SF Pro Display','SF Pro Rounded','SF Mono','New York','Phosphate','Trattatello','Party LET','Savoye LET','Skia','Superclarendon','Times','Herculanum','Luminari','Chalkduster','Bradley Hand','Apple Chancery','Academy Engraved LET','Athelas','Seravek','Iowan Old Style','Marion','Kefa','Sathu','Rockwell','Andale Mono','Apple Garamond','Bodoni Ornaments','Bodoni 72 Oldstyle','Bodoni 72 Smallcaps','Krungthep','Mishafi'].map(n=>[n,'mac'])
+].map(([n,g])=>[n,g,/Script|Hand|Brush|Chancery|Zapfino|Roundhand|Corsiva|Calligraphy|Mistral|Vivaldi|Kunstler|Edwardian|Gigi|Pristina|Rage|Segoe Print|Ink Free|Comic|Chalk|Noteworthy|Marker|SignPainter|Freestyle|Viner|Kristen|Tempus|Juice|Informal|Lucida Handwriting|Gabriola|Savoye|Party|Bradley|MV Boli|Papyrus|Luminari|Trattatello|Herculanum|Apple Chancery/i.test(n)?'hand':/Mono|Console|Consolas|Courier|Cascadia|OCR|Menlo|Monaco/i.test(n)?'mono':/Times|Georgia|Garamond|Baskerville|Bodoni|Didot|Cambria|Constantia|Palatino|Book|Century Schoolbook|Caslon|Charter|Cochin|Hoefler|Perpetua|Goudy|Bell MT|Calisto|Centaur|Rockwell|Sitka|Sylfaen|Lucida Bright|Lucida Fax|High Tower|Footlight|Modern No|New York|Iowan|Athelas|Superclarendon|Marion|Century$|Elephant|Cooper|Bernard|Poor Richard|Garamond/i.test(n)?'serif':/Black|Impact|Algerian|Broadway|Castellar|Stencil|Showcard|Snap|Ravie|Jokerman|Chiller|Bauhaus|Playbill|Haettenschweiler|Magneto|Onyx|Wide Latin|Old English|Blackadder|Niagara|Curlz|Engravers|Felix|Imprint|Copperplate|Phosphate|Forte|Harlow|Harrington|Colonna|Parchment|Britannic|Agency|Berlin|Matura|Gloucester/i.test(n)?'disp':'sans']);
+const CATEN={serif:'بزوائد (Serif)',sans:'بدون زوائد (Sans)',disp:'عناوين (Display)',hand:'يدوي (Script)',mono:'ثابت العرض (Mono)'};
+let LANG='ar';const VAR={ar:[],en:[]},DIRS={};
+const catName=c=>(LANG==='en'?CATEN[c]:CAT[c])||c||'';
 const stage=$('#stage'),sctx=stage.getContext('2d');
-let src=null,sel=null,drag=null,busy=false,last=null,uid=0;
-const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+let src=null,sel=null,drag=null,busy=false,last=null,uid=0,VARS=[],DIR=[],showAll=false;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 const say=t=>{$('#msg').textContent=t};
 const prog=f=>{$('#pg').style.width=Math.round(f*100)+'%'};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mean=a=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i];return s/a.length};
+const tick=()=>new Promise(r=>setTimeout(r));
+const getJSON=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 
 /* ---------- image + selection ---------- */
 function setSource(d,w,h){
-  const k=Math.min(1,2000/Math.max(w,h));
-  src=mk(Math.round(w*k),Math.round(h*k));
+  const k=Math.min(1,2200/Math.max(w,h));
+  src=mk(w*k,h*k);
   const x=src.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,src.width,src.height);x.drawImage(d,0,0,src.width,src.height);
   sel=null;drawStage();
 }
@@ -182,9 +282,28 @@ function drawStage(){
 function pt(e){const r=stage.getBoundingClientRect();return{x:Math.max(0,Math.min(stage.width,(e.clientX-r.left)*stage.width/r.width)),y:Math.max(0,Math.min(stage.height,(e.clientY-r.top)*stage.height/r.height))}}
 stage.addEventListener('pointerdown',e=>{if(!src)return;stage.setPointerCapture(e.pointerId);drag=pt(e);sel={x:drag.x,y:drag.y,w:0,h:0};drawStage()});
 stage.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);sel={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawStage()});
-const endDrag=()=>{if(!drag)return;drag=null;if(sel&&(sel.w<8||sel.h<8))sel=null;drawStage();say(sel?'تم التحديد. اكتبي الكلام اللي فيه واضغطي «قارني الخطوط».':'')};
+const endDrag=()=>{if(!drag)return;drag=null;if(sel&&(sel.w<8||sel.h<8))sel=null;drawStage();say(sel?'تم التحديد. تأكدي من النص واضغطي «قارني الخطوط».':'');if(sel)readText()};
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-$('#all').addEventListener('click',()=>{sel=null;drawStage();say('بنقارن الصورة كلها.')});
+$('#all').addEventListener('click',()=>{sel=null;drawStage();say('بنقارن الصورة كلها.');readText()});
+let ocrW=null,ocrL='',ocrN=0,dirty=false;
+$('#txt').addEventListener('input',()=>{dirty=true});
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((r,j)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';t.onload=r;t.onerror=j;document.head.append(t)});
+async function readText(){
+  if(!src)return;const my=++ocrN,o=$('#ocr');dirty=false;
+  o.textContent='أقرأ النص من الصورة…';
+  try{
+    await lib();const L=LANG==='en'?'eng':'ara';
+    if(!ocrW||ocrL!==L){if(ocrW)await ocrW.terminate();ocrW=null;ocrW=await Tesseract.createWorker(L);ocrL=L}
+    let c=crop();if(c.height<64){const k=64/c.height,b=mk(c.width*k,64);b.getContext('2d').drawImage(c,0,0,b.width,b.height);c=b}
+    const{data}=await ocrW.recognize(c);
+    if(my!==ocrN)return;
+    let t=(data.text||'').replace(/\s+/g,' ').trim();
+    t=LANG==='en'?t.replace(/[^A-Za-z0-9 &'.,!?-]/g,'').replace(/\s+/g,' ').trim():t.replace(/[^\u0600-\u06FF ]/g,'').replace(/\s+/g,' ').trim();
+    if(dirty){o.textContent='';return}
+    if(t){$('#txt').value=t;o.textContent='قرأنا النص تلقائيًا. تأكدي إنه نفس حروف الصورة، وعدّليه إذا فيه غلط.'}
+    else o.textContent='ما قدرت أقرأ النص، اكتبيه بنفسك.';
+  }catch(e){if(my===ocrN)o.textContent='اكتبي الكلام اللي في الجزء المحدد.'}
+}
 function crop(){
   const s=sel||{x:0,y:0,w:src.width,h:src.height};
   const x=Math.floor(s.x),y=Math.floor(s.y),w=Math.min(src.width-x,Math.ceil(s.w)),h=Math.min(src.height-y,Math.ceil(s.h));
@@ -193,7 +312,7 @@ function crop(){
 function loadFile(f){
   if(!f||!/^image\//.test(f.type)){say('هذا الملف مو صورة.');return}
   const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{setSource(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);$('#demo').hidden=true;$('#res').hidden=true;$('#txt').value='';$('#txt').focus();say('اسحبي على الصورة لتحديد الكلمات، ثم اكتبيها.')};
+  im.onload=()=>{setSource(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);$('#demo').hidden=true;$('#res').hidden=true;$('#txt').value='';say('اسحبي على الصورة لتحديد الكلمات، أو قارني الصورة كلها.');readText()};
   im.onerror=()=>say('ما قدرت أفتح الصورة.');
   im.src=u;
 }
@@ -204,22 +323,21 @@ const drop=$('#drop');
 drop.addEventListener('drop',e=>loadFile([...e.dataTransfer.files][0]));
 addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();loadFile(f)}});
 
-/* ---------- fonts: each weight loaded as a tiny subset under its own name ---------- */
+/* ---------- font sources ---------- */
 const faces=new Map();
-function face(fam,w,text){
-  const k=fam+'|'+w+'|'+text;
+function gface(fam,w,text,it){ // Google: tiny subset of only the typed letters, under its own name
+  const k='g|'+fam+'|'+w+'|'+(it?1:0)+'|'+text;
   if(faces.has(k))return faces.get(k);
   const p=new Promise(res=>{
     const l=document.createElement('link');
     l.rel='stylesheet';l.media='print';l.crossOrigin='anonymous';
-    l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(fam).replace(/%20/g,'+')+(w===400?'':':wght@'+w)+'&text='+encodeURIComponent(text);
+    l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(fam).replace(/%20/g,'+')+(it?':ital,wght@1,'+w:w===400?'':':wght@'+w)+'&text='+encodeURIComponent(text);
     l.onload=async()=>{
       let rule=null;
       try{rule=[...l.sheet.cssRules].find(r=>r.type===5)}catch(e){l.media='all';try{await document.fonts.load(w+' 100px "'+fam+'"',text);res(fam)}catch(_){res(null)}return}
       l.remove();
       if(!rule){res(null);return}
-      const name='ff'+(++uid);
-      const ff=new FontFace(name,rule.style.getPropertyValue('src'),{weight:String(w)});
+      const name='ff'+(++uid),ff=new FontFace(name,rule.style.getPropertyValue('src'),{weight:String(w),style:it?'italic':'normal'});
       ff.load().then(()=>{document.fonts.add(ff);res(name)},()=>res(null));
     };
     l.onerror=()=>{l.remove();res(null)};
@@ -227,9 +345,60 @@ function face(fam,w,text){
   });
   faces.set(k,p);return p;
 }
+function gbatch(list,text){ // many Google families in one request
+  const byF=new Map(),wait=[];
+  for(const v of list){const k='g|'+v.n+'|'+v.w+'|'+(v.it?1:0)+'|'+text;if(faces.has(k)){wait.push(faces.get(k).then(f=>{v.f=f}));continue}if(!byF.has(v.n))byF.set(v.n,[]);byF.get(v.n).push(v)}
+  const fams=[...byF.keys()],chunks=[];for(let i=0;i<fams.length;i+=20)chunks.push(fams.slice(i,i+20));
+  const one=ch=>new Promise(done=>{
+    const fall=async()=>{for(const n of ch)for(const v of byF.get(n))if(!v.f)v.f=await gface(v.n,v.w,text,v.it);done()};
+    const parts=ch.map(n=>{const vs=byF.get(n),it=vs.some(v=>v.it),tu=[...new Set(vs.map(v=>it?(v.it?1:0)+','+v.w:''+v.w))].sort((a,b)=>{const A=a.split(',').map(Number),B=b.split(',').map(Number);return A[0]-B[0]||(A[1]||0)-(B[1]||0)});return 'family='+encodeURIComponent(n).replace(/%20/g,'+')+':'+(it?'ital,wght@':'wght@')+tu.join(';')});
+    const l=document.createElement('link');l.rel='stylesheet';l.media='print';l.crossOrigin='anonymous';
+    l.href='https://fonts.googleapis.com/css2?'+parts.join('&')+'&text='+encodeURIComponent(text);
+    l.onerror=()=>{l.remove();fall()};
+    l.onload=async()=>{
+      let rules;try{rules=[...l.sheet.cssRules].filter(r=>r.type===5)}catch(e){l.remove();fall();return}
+      l.remove();const jobs=[];
+      for(const r of rules){
+        const fam=r.style.getPropertyValue('font-family').replace(/["']/g,'').trim(),w=parseInt(r.style.getPropertyValue('font-weight'))||400,it=r.style.getPropertyValue('font-style')==='italic';
+        const v=(byF.get(fam)||[]).find(v=>v.w===w&&!!v.it===it&&!v.f);if(!v)continue;
+        const name='ff'+(++uid),ff=new FontFace(name,r.style.getPropertyValue('src'),{weight:String(w),style:it?'italic':'normal'});
+        const p=ff.load().then(()=>{document.fonts.add(ff);return name},()=>null);
+        faces.set('g|'+v.n+'|'+v.w+'|'+(v.it?1:0)+'|'+text,p);jobs.push(p.then(f=>{v.f=f}));
+      }
+      await Promise.all(jobs);done();
+    };
+    document.head.append(l);
+  });
+  return Promise.all([...wait,pool(chunks,6,one)]);
+}
+async function loadAll(vars,text,cb){
+  const g=vars.filter(v=>v.g==='google'),o=vars.filter(v=>v.g!=='google');let k=0;const tot=vars.length;
+  await Promise.all([gbatch(g,text).then(()=>{k+=g.length;cb?.(k/tot)}),pool(o,12,async v=>{v.f=await face(v,text);cb?.(++k/tot)})]);
+}
+function fface(file,w){ // a font file hosted with this page
+  const k='f|'+file;
+  if(faces.has(k))return faces.get(k);
+  const name='ff'+(++uid),ff=new FontFace(name,'url('+file+')',{weight:String(w)});
+  const p=ff.load().then(()=>{document.fonts.add(ff);return name},()=>null);
+  faces.set(k,p);return p;
+}
+const sysSeen=new Map();
+function hasSys(n,lat){ // installed on this device? compare against two fallbacks
+  if(sysSeen.has(n+lat))return sysSeen.get(n+lat);
+  const t=lat?'Hamburgefonstiv Qxz 0123':'أبجد هوز حطي كلمن سعفص',sig=f=>{const c=mk(260,40),x=c.getContext('2d',{willReadFrequently:true});x.font='28px '+f;x.direction='rtl';x.fillText(t,250,30);const d=x.getImageData(0,0,260,40).data;let h=0;for(let i=3;i<d.length;i+=16)h=(h*31+d[i])|0;return h+'|'+Math.round(x.measureText(t).width*10)};
+  const r=['monospace','serif'].some(b=>sig('"'+n+'",'+b)!==sig(b));
+  sysSeen.set(n+lat,r);return r;
+}
+function face(v,text){
+  if(v.g==='google')return gface(v.n,v.w,text,v.it);
+  if(v.file)return fface(v.file,v.w);
+  return Promise.resolve(hasSys(v.n,LANG==='en')?v.n:null);
+}
+function covers(v,text){if(!v.cov)return true;for(const ch of text){const c=ch.codePointAt(0);if(c>=0x621&&c<=0x6D3&&!v.cov.includes(ch))return false}return true}
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}};await Promise.all(Array.from({length:n},run))}
 
 /* ---------- image analysis ---------- */
-function ink(cv){ // binary ink mask, background decided from the border
+function ink(cv){
   const w=cv.width,h=cv.height,d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
   const g=new Uint8Array(w*h),hist=new Float64Array(256);
   for(let i=0;i<w*h;i++){const a=d[i*4+3]/255;const v=Math.round((.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])*a+255*(1-a));g[i]=v;hist[v]++}
@@ -242,12 +411,12 @@ function ink(cv){ // binary ink mask, background decided from the border
   for(let i=0;i<w*h;i++)m[i]=((g[i]<=t)!==inv)?1:0;
   return{w,h,m};
 }
-function box({w,h,m}){
+function box({w,h,m},x0=0,x1=w-1){
   const rows=new Uint32Array(h),cols=new Uint32Array(w);let tot=0;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x]){rows[y]++;cols[x]++;tot++}
+  for(let y=0;y<h;y++)for(let x=x0;x<=x1;x++)if(m[y*w+x]){rows[y]++;cols[x]++;tot++}
   if(tot<12)return null;
-  const rt=Math.max(1,Math.floor(w*.002)),ct=Math.max(1,Math.floor(h*.004));
-  let y0=0,y1=h-1,x0=0,x1=w-1;
+  const span=x1-x0+1,rt=Math.max(1,Math.floor(span*.002)),ct=Math.max(1,Math.floor(h*.004));
+  let y0=0,y1=h-1;
   while(y0<h&&rows[y0]<rt)y0++;while(y1>y0&&rows[y1]<rt)y1--;
   while(x0<w&&cols[x0]<ct)x0++;while(x1>x0&&cols[x1]<ct)x1--;
   if(y1-y0<3||x1-x0<3)return null;
@@ -258,11 +427,11 @@ function maskCanvas(I,b){
   for(let y=0;y<b.h;y++)for(let X=0;X<b.w;X++){const v=I.m[(y+b.y)*I.w+X+b.x]?0:255,j=(y*b.w+X)*4;o[j]=o[j+1]=o[j+2]=v;o[j+3]=255}
   x.putImageData(id,0,0);return c;
 }
-function sample(cv,W,H){
-  let s=cv;
-  while(s.width>=W*2&&s.height>=H*2){const t=mk(Math.ceil(s.width/2),Math.ceil(s.height/2)),c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(s,0,0,t.width,t.height);s=t}
-  const o=mk(W,H),c=o.getContext('2d',{willReadFrequently:true});
-  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';c.drawImage(s,0,0,W,H);
+function shrink(cv,H){let s=cv;while(s.height>=H*2&&s.width>=8){const t=mk(Math.ceil(s.width/2),Math.ceil(s.height/2)),c=t.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(s,0,0,t.width,t.height);s=t}return s}
+function sample(cv,W,H,k=1){
+  const s=shrink(cv,H),o=mk(W,H),c=o.getContext('2d',{willReadFrequently:true});
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';
+  const ww=W*k;c.drawImage(s,(W-ww)/2,0,ww,H);
   const d=c.getImageData(0,0,W,H).data,f=new Float32Array(W*H);
   for(let i=0;i<W*H;i++)f[i]=1-d[i*4]/255;
   return f;
@@ -273,121 +442,304 @@ function blur(a,W,H){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;o[i]=(t[i]+(y>0?t[i-W]:0)+(y<H-1?t[i+W]:0))/3}
   return o;
 }
-function feat(cv,W,H){
-  const I=ink(cv),b=box(I);if(!b)return null;
-  const m=maskCanvas(I,b),asp=b.w/b.h;
-  if(!W){H=48;W=Math.max(12,Math.min(480,Math.round(H*asp)))}
-  const raw=sample(m,W,H);
-  return{m,asp,W,H,raw,bl:blur(blur(raw,W,H),W,H),dens:mean(raw)};
+function thick(I,b){ // average stroke width relative to height
+  let A=0,P=0;const{w,h,m}=I;
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const i=y*w+x;if(!m[i])continue;A++;if(x===0||y===0||x===w-1||y===h-1||!m[i-1]||!m[i+1]||!m[i-w]||!m[i+w])P++}
+  return P?2*A/P/b.h:0;
 }
-function render(name,w,text){
-  const S=110,p=mk(10,10).getContext('2d'),font=w+' '+S+'px "'+name+'"';
-  p.font=font;const tw=Math.ceil(p.measureText(text).width);
-  const c=mk(tw+S*2,S*3.6),x=c.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-  x.font=font;x.fillStyle='#000';x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
-  x.fillText(text,c.width-S,S*2.3);
-  return c;
+function skew(I,b){ // best rotation (radians) by sharpest row profile
+  const pts=[],step=Math.max(1,Math.floor(Math.sqrt(b.w*b.h/6000)));
+  for(let y=b.y;y<b.y+b.h;y+=step)for(let x=b.x;x<b.x+b.w;x+=step)if(I.m[y*I.w+x])pts.push(x-b.x-b.w/2,y-b.y-b.h/2);
+  let best=-1,ang=0;
+  for(let d=-7;d<=7;d+=.5){const a=d*Math.PI/180,s=Math.sin(a),c=Math.cos(a),bins=new Map();
+    for(let i=0;i<pts.length;i+=2){const k=Math.round((pts[i+1]*c-pts[i]*s)/step);bins.set(k,(bins.get(k)||0)+1)}
+    let v=0;for(const n of bins.values())v+=n*n;if(v>best*1.002){best=v;ang=a}}
+  return ang;
 }
-function score(T,C){
+function words(I,b,n){ // split a line into n words at the n-1 widest gaps
+  if(n<2)return null;
+  const col=new Uint8Array(b.w);
+  for(let x=0;x<b.w;x++){for(let y=b.y;y<b.y+b.h;y++)if(I.m[y*I.w+x+b.x]){col[x]=1;break}}
+  const gaps=[];let s=-1;
+  for(let x=0;x<b.w;x++){if(!col[x]){if(s<0)s=x}else if(s>=0){gaps.push({s,e:x,l:x-s});s=-1}}
+  if(gaps.length<n-1)return null;
+  const by=[...gaps].sort((a,c)=>c.l-a.l),pick=by.slice(0,n-1),next=by[n-1]?.l||0;
+  if(pick[n-2].l<b.h*.06||pick[n-2].l<next*1.25)return null;
+  pick.sort((a,c)=>a.s-c.s);
+  const out=[];let a=0;
+  for(const g of pick){out.push([a,g.s-1]);a=g.e}
+  out.push([a,b.w-1]);
+  const bs=out.map(([x0,x1])=>box(I,b.x+x0,b.x+x1));
+  return bs.every(Boolean)?bs:null;
+}
+function part(I,b,H,W){const m=maskCanvas(I,b),asp=b.w/b.h;if(!W)W=Math.max(12,Math.min(720,Math.round(H*asp)));const raw=sample(m,W,H);return{m,asp,W,H,raw,bl:blur(blur(raw,W,H),W,H),dens:mean(raw),th:thick(I,b)}}
+function edgeW(cv,I){ // how soft the letter edges are (blur), in pixels
+  const w=cv.width,h=cv.height,d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  let si=0,ni=0,sb=0,nb=0;const g=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++){g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];if(I.m[i]){si+=g[i];ni++}else{sb+=g[i];nb++}}
+  if(!ni||!nb)return 0;const li=si/ni,lb=sb/nb,q=Math.abs(lb-li)*.25;let mid=0,P=0;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(Math.abs(g[i]-lb)>q&&Math.abs(g[i]-li)>q)mid++;if(I.m[i]&&(!I.m[i-1]||!I.m[i+1]||!I.m[i-w]||!I.m[i+w]))P++}
+  return P?mid/P:0;
+}
+function small(cv,f,sig){ // the same letters drawn as small (and as soft) as in the picture
+  const s=shrink(cv,cv.height*f),o=mk(cv.width*f,cv.height*f),x=o.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.imageSmoothingQuality='high';if(sig>.05)x.filter='blur('+sig+'px)';
+  x.drawImage(s,0,0,o.width,o.height);return o;
+}
+const MODE={small:1,blur:0};
+function despeck(I){ // drop lone dots of noise
+  const{w,h,m}=I,o=new Uint8Array(m);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!m[i])continue;const k=m[i-1]+m[i+1]+m[i-w]+m[i+w]+m[i-w-1]+m[i-w+1]+m[i+w-1]+m[i+w+1];if(k<2)o[i]=0}
+  I.m=o;return I;
+}
+function feat(cv,n,ref){ // ref: target features, so sizes match
+  let I=ink(cv);if(!ref)despeck(I);let b=box(I);if(!b)return null;
+  if(MODE.small&&ref&&ref.bh<100){const f=ref.bh/b.h;if(f<.85){cv=small(cv,f,ref.sig||0);I=ink(cv);b=box(I);if(!b)return null}}
+  if(!ref){const a=skew(I,b);if(Math.abs(a)>.006){const m=maskCanvas(I,b),r=mk(b.w*Math.abs(Math.cos(a))+b.h*Math.abs(Math.sin(a))+8,b.w*Math.abs(Math.sin(a))+b.h*Math.abs(Math.cos(a))+8),x=r.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height);x.translate(r.width/2,r.height/2);x.rotate(-a);x.drawImage(m,-b.w/2,-b.h/2);I=ink(r);b=box(I);if(!b)return null}}
+  const F=part(I,b,48,ref?.W);F.bh=b.h;if(!ref)F.ew=edgeW(cv,I);
+  F.hi=part(I,b,72,ref?.hi.W);
+  const ws=words(I,b,n);
+  if(ws&&(!ref||ref.ws?.length===ws.length))F.ws=ws.map((wb,i)=>part(I,wb,40,ref?.ws?.[i].W));
+  return F;
+}
+function sim(T,C,sh){
   const W=T.W,H=T.H,a=T.bl,b=C.bl,ma=mean(a),mb=mean(b);
   let na=0,nb=0;for(let i=0;i<a.length;i++){na+=(a[i]-ma)**2;nb+=(b[i]-mb)**2}
   const den=Math.sqrt(na*nb)||1;let best=-Infinity,bx=0,by=0;
-  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+  for(let dy=-sh;dy<=sh;dy++)for(let dx=-sh;dx<=sh;dx++){
     let s=0;
     for(let y=Math.max(0,-dy);y<Math.min(H,H-dy);y++){const ra=y*W,rb=(y+dy)*W;for(let x=Math.max(0,-dx);x<Math.min(W,W-dx);x++)s+=(a[ra+x]-ma)*(b[rb+x+dx]-mb)}
     if(s>best){best=s;bx=dx;by=dy}
   }
   let mn=0,mx=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const av=a[y*W+x],yy=y+by,xx=x+bx,bv=(yy>=0&&yy<H&&xx>=0&&xx<W)?b[yy*W+xx]:0;mn+=Math.min(av,bv);mx+=Math.max(av,bv)}
-  const ncc=Math.max(0,best/den),iou=mx?mn/mx:0;
-  const as=Math.min(T.asp,C.asp)/Math.max(T.asp,C.asp);
-  const ds=Math.max(T.dens,C.dens)?Math.min(T.dens,C.dens)/Math.max(T.dens,C.dens):0;
-  return .45*ncc+.3*iou+.15*as+.1*ds;
+  const r=(p,q)=>Math.max(p,q)?Math.min(p,q)/Math.max(p,q):0;
+  return .4*Math.max(0,best/den)+.25*(mx?mn/mx:0)+.12*r(T.asp,C.asp)+.08*r(T.dens,C.dens)+.15*r(T.th,C.th);
+}
+function fine(T,C){
+  let line=0;
+  for(const k of[.92,.96,1,1.04,1.08]){
+    const raw=k===1?C.hi.raw:sample(C.hi.m,T.hi.W,T.hi.H,k);
+    const c={...C.hi,raw,bl:k===1?C.hi.bl:blur(blur(raw,T.hi.W,T.hi.H),T.hi.W,T.hi.H),dens:mean(raw)};
+    line=Math.max(line,sim(T.hi,c,3)-.4*Math.abs(1-k));
+  }
+  if(T.ws&&C.ws){let s=0,tw=0;T.ws.forEach((t,i)=>{s+=t.asp*sim(t,C.ws[i],2);tw+=t.asp});return .5*line+.5*s/tw}
+  return line;
+}
+function render(name,w,text,it){
+  const S=110,p=mk(10,10).getContext('2d'),font=(it?'italic ':'')+w+' '+S+'px "'+name+'"';
+  p.font=font;const tw=Math.ceil(p.measureText(text).width);
+  const c=mk(tw+S*2,S*3.6),x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  const en=LANG==='en';x.font=font;x.fillStyle='#000';x.direction=en?'ltr':'rtl';x.textAlign=en?'left':'right';x.textBaseline='alphabetic';
+  x.fillText(text,en?S:c.width-S,S*2.3);
+  return c;
 }
 
 /* ---------- run ---------- */
-async function run(){
+async function run(opt={}){
   if(busy)return;
   const text=$('#txt').value.trim().replace(/\s+/g,' ');
   if(!src){say('ارفعي صورة أول.');return}
   if(!text){say('اكتبي الكلام اللي في الجزء المحدد أول.');$('#txt').focus();return}
-  const cv=crop(),T=feat(cv);
+  await ready;
+  const n=text.split(' ').length,cv=crop(),T=feat(cv,n);
   if(!T){say('ما لقيت حروف واضحة في التحديد. جرّبي تحديد أوضح.');return}
   busy=true;$('#go').disabled=true;prog(0);say('أحمّل الخطوط…');
-  const vars=FONTS.flatMap(([n,c,ws])=>ws.map(w=>({n,c,w})));
-  let k=0;
-  await Promise.all(vars.map(v=>face(v.n,v.w,text).then(f=>{v.f=f;prog(++k/vars.length*.6)})));
+  T.sig=0;
+  if(MODE.blur&&T.bh<100){ // match the picture's softness using one plain font
+    const ref=await gface('Noto Sans Arabic',400,text);
+    if(ref){const big=render(ref,400,text),bI=ink(big),bb=box(bI);if(bb){const f=T.bh/bb.h;let best=1e9;
+      for(const sg of[0,.4,.7,1,1.4,1.9]){const c=small(big,f,sg),I2=ink(c),e=edgeW(c,I2),dd=Math.abs(e-T.ew);if(dd<best){best=dd;T.sig=sg}}}}
+  }
+  const all=VARS.filter(v=>covers(v,text)&&!(opt.skip&&opt.skip.includes(v.n)));
+  let first=all;
+  if(LANG==='en'){ // two weights of every family first (light and bold), the rest later for the closest
+    const by=new Map();for(const v of all){if(v.it)continue;if(!by.has(v.n))by.set(v.n,[]);by.get(v.n).push(v)}
+    first=[];for(const vs of by.values()){const a=vs.reduce((p,q)=>Math.abs(q.w-400)<Math.abs(p.w-400)?q:p),b=vs.reduce((p,q)=>Math.abs(q.w-750)<Math.abs(p.w-750)?q:p);first.push(a);if(b!==a)first.push(b)}
+    say('أحمّل '+by.size+' خط…')}
+  const vars=first.map(v=>({...v}));
+  await loadAll(vars,text,f=>prog(f*.45));
   const ok=vars.filter(v=>v.f);
   say('أقارن مع صورتك…');
   for(let i=0;i<ok.length;i++){
-    const v=ok[i],C=feat(render(v.f,v.w,text),T.W,T.H);
-    v.C=C;v.s=C?score(T,C):0;
-    if(i%5===4){prog(.6+.4*i/ok.length);await new Promise(r=>setTimeout(r))}
+    const v=ok[i];v.C=feat(render(v.f,v.w,text,v.it),n,T);v.s=v.C?sim(T,v.C,2):0;
+    if(i%6===5){prog(.5+.35*i/ok.length);await tick()}
   }
-  const top=new Map();for(const v of ok){const b=top.get(v.n);if(!b||v.s>b.s)top.set(v.n,v)}
-  const list=[...top.values()].filter(v=>v.C).sort((a,b)=>b.s-a.s);
-  last={T,text,list,cv};
+  const good=ok.filter(v=>v.C),fam=new Map();
+  for(const v of good){const b=fam.get(v.n);if(!b||v.s>b.s)fam.set(v.n,v)}
+  // second pass: every weight of the closest 30 families, measured more finely
+  const near=new Set([...fam.values()].sort((a,b)=>b.s-a.s).slice(0,LANG==='en'?50:30).map(v=>v.n));
+  if(first!==all){ // the other weights and italics of the closest families
+    const more=all.filter(v=>near.has(v.n)&&!ok.some(x=>x.n===v.n&&x.w===v.w&&!!x.it===!!v.it)).map(v=>({...v}));
+    await loadAll(more,text);
+    for(const v of more)if(v.f){v.C=feat(render(v.f,v.w,text,v.it),n,T);if(v.C){v.s=sim(T,v.C,2);good.push(v);ok.push(v)}}
+  }
+  const cand=good.filter(v=>near.has(v.n));
+  for(let i=0;i<cand.length;i++){cand[i].s=fine(T,cand[i].C);if(i%4===3){prog(.85+.15*i/cand.length);await tick()}}
+  const list=[];
+  for(const nm of near)list.push(cand.filter(v=>v.n===nm).sort((a,b)=>b.s-a.s)[0]);
+  const floor=Math.min(...list.map(v=>v.s));
+  for(const[nm,v]of fam)if(!near.has(nm))list.push({...v,s:Math.min(v.s,floor-.001)});
+  list.sort((a,b)=>b.s-a.s);
+  last={T,text,list,cv,checked:fam.size,weights:ok.length};
   prog(1);busy=false;$('#go').disabled=false;
   if(!list.length){say('ما قدرت أحمّل الخطوط. تأكدي من الإنترنت وجرّبي مرة ثانية.');return}
-  say('قارنّا '+top.size+' خط ('+ok.length+' وزن). اضغطي أي خط تحت لمقارنته بصورتك.');
-  verdict(list);showList();pick(0);
+  say('قارنّا '+fam.size+' خط ('+ok.length+' وزن). اضغطي أي خط تحت لمقارنته بصورتك.');
+  fcat='';verdict(list);showAll=false;showTop();showChips();showList();pick(0);
   $('#res').hidden=false;
 }
-$('#go').addEventListener('click',run);
+$('#go').addEventListener('click',()=>run());
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
 
+function info(v){
+  const s=SRC[v.g],o={...s};
+  if(v.g==='google'){o.url='https://fonts.google.com/specimen/'+v.n.replace(/ /g,'+');o.dl=o.url;o.lic=v.lic||'OFL';o.licu=o.lic==='OFL'?'https://openfontlicense.org/':o.lic==='UFL'?'https://ubuntu.com/legal/font-licence':'https://www.apache.org/licenses/LICENSE-2.0';o.by=(v.des?.length?v.des.join('، ')+' · ':'')+'Google Fonts'}
+  if(v.g==='rasti'){const r=RASTI[v.n];o.url=r[0];o.dl=r[0]+'/releases/latest';o.lic=r[1];o.licu='fonts/licenses/'+r[2]+'-LICENSE.txt'}
+  if(v.g==='alif'){const r=ALIF[v.n];o.url=r[0];o.dl=r[0]+'/releases/latest';o.licu='fonts/licenses/'+r[1]+'.txt'}
+  if(s.licf){o.licu=s.licf;o.dl=s.url}
+  if(v.g==='extra'){o.by=v.by||'';o.lic=v.lic||'';o.url=o.dl=v.url;o.com=v.com;
+    o.note=(v.note?v.note+'. ':'')+(/GPL/i.test(v.lic)?GPL:v.com?'مجاني للاستخدام الشخصي والتجاري.':'مجاني للاستخدام الشخصي، والتجاري غير واضح: راجعي الرخصة في مصدره.')}
+  return o;
+}
+const TH=.86,MG=.03;
 function verdict(L){
-  const a=L[0],b=L[1]||{s:0},ties=L.filter(v=>a.s-v.s<.012);
-  const same=a.s>=.86&&(a.s-b.s>=.03||ties.length>1);
-  $('#vd').classList.toggle('near',!same);
-  if(same&&ties.length>1){$('#vh').textContent='لقيته! نفس الخط بالضبط';$('#vp').textContent='الخط هو '+ties.map(v=>v.n).join(' أو ')+'. هذي الخطوط متطابقة في هالحروف، وأي واحد منها يعطيك نفس الشكل.'}
-  else if(same){$('#vh').textContent='لقيته! هذا نفس الخط بالضبط';$('#vp').textContent='الخط هو '+a.n+' بوزن '+(WN[a.w]||a.w)+'، وهو مجاني في Google Fonts.'}
-  else{$('#vh').textContent='ما لقيت نفس الخط، هذي خطوط مشابهة له';$('#vp').textContent='الخط غالبًا تجاري أو مو موجود في الخطوط المجانية. أقرب البدائل تحت، وللخطوط المدفوعة جرّبي المواقع اللي في آخر الصفحة.'}
-  last.same=same;
+  const en=LANG==='en',a=L[0],b=L[1]||{s:0},ties=en?[a]:L.filter(v=>a.s-v.s<.012);
+  const same=en?a.s>=.93&&a.s-b.s>=.03:a.s>=TH&&(a.s-b.s>=MG||ties.length>1),likely=!same&&(en?a.s>=.88&&a.s-b.s>=.015:a.s>=.8&&a.s-b.s>=.02);
+  $('#vd').classList.toggle('near',!same&&!likely);$('#vd').classList.toggle('mid',likely);
+  const where=v=>v.g==='win'?' (موجود مع ويندوز)':v.g==='mac'?' (موجود مع ماك)':'';
+  if(same&&ties.length>1){$('#vh').textContent='لقيته! نفس الخط بالضبط';$('#vp').textContent='الخط هو '+ties.map(v=>v.n+where(v)).join(' أو ')+'. هذي الخطوط متطابقة في هالحروف، وأي واحد منها يعطيك نفس الشكل.'}
+  else if(same){$('#vh').textContent='لقيته! هذا نفس الخط بالضبط';$('#vp').textContent='الخط هو '+a.n+where(a)+' بوزن '+(WN[a.w]||a.w)+'. '+(info(a).price==='مجاني'?'وهو مجاني.':'')}
+  else if(likely){$('#vh').textContent='غالبًا هذا هو الخط';$('#vp').textContent='أقرب خط هو '+a.n+where(a)+' بوزن '+(WN[a.w]||a.w)+'، والفرق بينه وبين اللي بعده واضح، لكن الصورة ما تكفي للجزم. قارني الشكلين فوق بعض تحت.'}
+  else{$('#vh').textContent='ما لقيت نفس الخط، هذي خطوط مشابهة له';$('#vp').textContent=LANG==='en'?'الخط غالبًا مدفوع أو مو من الخطوط المتاحة هنا. أقرب البدائل المجانية تحت، وللخطوط الإنجليزية المدفوعة جرّبي WhatTheFont أو WhatFontIs (الروابط تحت الصفحة).':'الخط غالبًا مدفوع أو مو موجود في الخطوط المتاحة هنا. أقرب البدائل تحت، وتلقين الخطوط المدفوعة بأسعارها في دليل الخطوط.'}
+  last.same=same;last.likely=likely;$('#nf').hidden=same;
 }
-const link=n=>'https://fonts.google.com/specimen/'+n.replace(/ /g,'+');
-const meta=v=>CAT[v.c]+' · '+(WN[v.w]||v.w);
+const band=x=>{const e=LANG==='en';return x>=(e?.95:.9)?'مطابق تقريبًا':x>=(e?.9:.82)?'قريب جدًا':x>=(e?.84:.72)?'قريب':'مشابه بعض الشي'};
+let fcat='';
+function thumb(v,H){const m=v.C.m,c=mk(m.width*H/m.height,H);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return c}
+function showTop(){
+  const L=last.list.slice(0,5),el=$('#top5');
+  el.innerHTML=L.map((v,i)=>`<button type="button" class="card" data-i="${i}"><span class="im"></span><b>${i+1}. ${esc(v.n)}</b><span class="band">${band(v.s)} · ${Math.round(v.s*100)}٪</span><span class="meta">${esc(catName(v.c))} · ${esc(SRC[v.g].tag)}</span></button>`).join('');
+  el.querySelectorAll('.card').forEach((b,i)=>b.querySelector('.im').append(thumb(L[i],52)));
+}
+$('#top5').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(+c.dataset.i)});
+function showChips(){
+  const cs=[...new Set(last.list.map(v=>v.c).filter(Boolean))];
+  $('#chips').innerHTML=['',...cs].map(c=>`<button type="button" data-c="${esc(c)}" class="${c===fcat?'on':''}">${c?esc(catName(c)):'الكل'}</button>`).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcat=b.dataset.c;showChips();showList()});
+$('#nope').addEventListener('click',()=>{
+  const i=last.list.indexOf(last.cur);if(i<0||last.list.length<2)return;
+  last.list.splice(i,1);verdict(last.list);showTop();showList();pick(0);
+});
+$('#copyc').addEventListener('click',async()=>{
+  try{const b=await new Promise(r=>last.cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#copyc').textContent='انتسخ، الصقيه في الموقع'}
+  catch(e){$('#copyc').textContent='ما قدر ينسخ، خذي لقطة شاشة'}
+});
+const meta=v=>catName(v.c)+' · '+(WN[v.w]||v.w)+(v.it?' مائل':'');
 function showList(){
-  $('#list').innerHTML=last.list.map((v,i)=>`<div class="row" data-i="${i}" tabindex="0" role="button">
+  const F=last.list.map((v,i)=>[v,i]).filter(([v])=>!fcat||v.c===fcat),L=showAll?F:F.slice(0,40);
+  $('#list').innerHTML=L.map(([v,i])=>`<div class="row" data-i="${i}" tabindex="0" role="button">
     <span class="r">${i+1}</span>
-    <span class="s" style="font-family:'${v.f}';font-weight:${v.w}">${esc(last.text)}</span>
-    <span class="m"><b>${esc(v.n)}</b><span class="meta">${meta(v)}</span></span>
-    <span class="p">${Math.round(v.s*100)}٪<span class="pbar"><i style="width:${Math.round(v.s*100)}%"></i></span></span>
+    <span class="s" style="font-family:'${esc(v.f)}';font-weight:${v.w};font-style:${v.it?'italic':'normal'}" dir="${LANG==='en'?'ltr':'rtl'}">${esc(last.text)}</span>
+    <span class="m"><b>${esc(v.n)}<span class="tag">${esc(SRC[v.g].tag)}</span></b><span class="meta">${meta(v)}</span></span>
+    <span class="p"><span class="band">${band(v.s)}</span> ${Math.round(v.s*100)}٪<span class="pbar"><i style="width:${Math.round(Math.max(0,v.s)*100)}%"></i></span></span>
   </div>`).join('');
+  $('#more').hidden=showAll||F.length<=40;
 }
+$('#more').addEventListener('click',()=>{showAll=true;showList()});
 $('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){pick(+r.dataset.i);$('#res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 $('#list').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+r.dataset.i)}});
 function pick(i){
-  const v=last.list[i],T=last.T;
-  document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));
-  $('#bn').textContent=v.n;$('#bm').textContent=meta(v);$('#bp').textContent=Math.round(v.s*100)+'٪';$('#bl').href=link(v.n);
-  const fm=v.C.m,fc=mk(Math.round(fm.width*144/fm.height),144);fc.getContext('2d').drawImage(fm,0,0,fc.width,fc.height);$('#vs').replaceChildren(fc);
-  const th=mk(Math.round(last.cv.width*144/last.cv.height),144);th.getContext('2d').drawImage(last.cv,0,0,th.width,th.height);
-  $('#vt').replaceChildren(th);
+  const v=last.list[i],T=last.T,o=info(v);last.cur=v;
+  document.querySelectorAll('.row,.card').forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));
+  $('#bpn').textContent='تشابه مع صورتك: '+Math.round(v.s*100)+'٪';$('#bn').textContent=v.n;$('#bm').textContent=meta(v);$('#bp').textContent=band(v.s);$('#bp').title=Math.round(v.s*100)+'٪';
+  const yn=x=>x?'<span class="y">مسموح</span>':'<span class="n">غير مسموح</span>';
+  $('#bi').innerHTML=`<dt>المصدر</dt><dd>${esc(o.by)}</dd><dt>شخصي</dt><dd>${yn(o.pers)}</dd><dt>تجاري</dt><dd>${yn(o.com)}</dd><dt>السعر</dt><dd>${esc(o.price)}</dd><dt>الرخصة</dt><dd>${esc(o.lic)}</dd>`;
+  $('#bnote').textContent=o.note;
+  $('#blinks').innerHTML=(o.dl?`<a class="btn pri" href="${esc(o.dl)}" target="_blank" rel="noopener">${v.g==='google'?'صفحة الخط وتحميله':'مصدر التحميل'}</a>`:'')+(o.licu?`<a class="btn" href="${esc(o.licu)}" target="_blank" rel="noopener">نص الرخصة</a>`:'');
+  const th=mk(last.cv.width*144/last.cv.height,144);th.getContext('2d').drawImage(last.cv,0,0,th.width,th.height);$('#vt').replaceChildren(th);
+  const fm=v.C.m,fc=mk(fm.width*144/fm.height,144);fc.getContext('2d').drawImage(fm,0,0,fc.width,fc.height);$('#vs').replaceChildren(fc);
   const H=144,W=Math.max(24,Math.min(1400,Math.round(H*T.asp))),a=sample(T.m,W,H),b=sample(v.C.m,W,H);
-  const o=mk(W,H),x=o.getContext('2d'),id=x.createImageData(W,H),d=id.data;
+  const o2=mk(W,H),x=o2.getContext('2d'),id=x.createImageData(W,H),d=id.data;
   for(let j=0;j<W*H;j++){
     const both=Math.min(a[j],b[j]),ta=a[j]-both,tb=b[j]-both,bg=Math.max(0,1-both-ta-tb);
     d[j*4]=255*bg+17*both+229*ta+79*tb;d[j*4+1]=255*bg+21*both+56*ta+108*tb;d[j*4+2]=255*bg+46*both+109*ta+255*tb;d[j*4+3]=255;
   }
-  x.putImageData(id,0,0);$('#vo').replaceChildren(o);
+  x.putImageData(id,0,0);$('#vo').replaceChildren(o2);
 }
 
-/* ---------- opening example ---------- */
+/* ---------- directory ---------- */
+function buildDir(google,local,cat,sys){
+  const D=[];
+  for(const G of google){const[n,c]=G,des=G.length>=6?G[4]:G[3],a6=G[5];D.push({n,by:(des||[]).join('، ')||'Google Fonts',c,kind:'free',pers:1,com:1,price:'مجاني',lic:typeof a6==='string'?a6:'OFL',url:'https://fonts.google.com/specimen/'+n.replace(/ /g,'+'),src:'Google Fonts',match:1})}
+  const seen=new Set();
+  for(const f of local){if(seen.has(f.n))continue;seen.add(f.n);const o=info(f);D.push({n:f.n,by:o.by,c:f.c,kind:'free',pers:1,com:f.g==='extra'?(f.com?1:null):1,price:'مجاني',lic:o.lic,url:o.url,src:SRC[f.g].tag,match:1})}
+  for(const[n,g,c]of sys)D.push({n,by:SRC[g].by,c,kind:'sys',pers:1,com:1,price:SRC[g].price,lic:'مع النظام',url:'',src:SRC[g].tag,match:1});
+  const have=new Set(D.map(d=>d.n.toLowerCase()));
+  for(const f of cat||[])if(!have.has(f.n.toLowerCase()))D.push(f);
+  return D;
+}
+function showDir(){
+  const D=DIR=DIRS[LANG]||[];
+  $('#dh').textContent=LANG==='en'?'دليل الخطوط الإنجليزية':'دليل الخطوط العربية';
+  const cs=[...new Set(D.map(d=>d.c).filter(Boolean))];
+  $('#fc').innerHTML='<option value="">كل الأنواع</option>'+cs.map(c=>`<option value="${esc(c)}">${esc(catName(c))}</option>`).join('');
+  const nf=D.filter(d=>d.kind==='free').length,np=D.filter(d=>d.kind==='paid').length,ns=D.filter(d=>d.kind==='sys').length;
+  $('#stats').innerHTML=`<div><b>${D.length}</b>خط في الدليل</div><div><b>${nf}</b>مجاني</div><div><b>${np}</b>مدفوع</div><div><b>${ns}</b>مع ويندوز أو ماك</div><div><b>${new Set(VARS.map(v=>v.n)).size}</b>خط نقارن معه بالصورة في جهازك</div>`+(LANG==='en'?'<div style="max-width:34em">الخطوط الإنجليزية المدفوعة بمئات الآلاف، فما نقدر نجمعها هنا. ابحثي عنها وعن أسعارها في <a href="https://www.myfonts.com/" target="_blank" rel="noopener">MyFonts</a> و<a href="https://fonts.adobe.com/" target="_blank" rel="noopener">Adobe Fonts</a>.</div>':'');
+  drawDir();
+}
+function drawDir(){
+  const q=$('#q').value.trim().toLowerCase(),fp=$('#fp').value,fc=$('#fc').value,fu=$('#fu').value;
+  const L=DIR.filter(d=>(!q||(d.n+' '+(d.ar||'')+' '+(d.by||'')).toLowerCase().includes(q))&&(!fp||d.kind===fp)&&(!fc||d.c===fc)&&(!fu||(d.com===1&&d.kind!=='paid')));
+  const yn=x=>x===1?'<span class="y">مسموح</span>':x===0?'<span class="n">لا</span>':x==='buy'?'<span>بعد الشراء</span>':'<span class="meta">غير واضح</span>';
+  $('#dt tbody').innerHTML=L.slice(0,600).map(d=>`<tr>
+    <td><span class="fn">${esc(d.n)}${d.ar?' · '+esc(d.ar):''}</span><span class="sub">${esc(d.by||'')}${d.match?' · نقارن معه بالصورة':''}</span>${d.note?`<span class="sub">${esc(d.note)}</span>`:''}</td>
+    <td>${esc(catName(d.c))}</td><td>${yn(d.pers)}</td><td>${yn(d.com)}</td>
+    <td>${esc(d.price||'غير معروف')}${d.lic?`<span class="sub">${esc(d.lic)}</span>`:''}</td>
+    <td>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src||'الموقع')}</a>`:esc(d.src||'')}${d.buy?` <a href="${esc(d.buy)}" target="_blank" rel="noopener">الشراء</a>`:''}</td></tr>`).join('');
+  $('#dnote').textContent=L.length+' خط'+(L.length>600?' (أول 600 معروضة، ابحثي بالاسم للباقي)':'')+'. الأسعار من مواقع أصحابها وقت جمعها (ديسمبر 2026)، وقد تتغير. تأكدي من صفحة الخط قبل الشراء.';
+}
+['input','change'].forEach(t=>['#q','#fp','#fc','#fu'].forEach(s=>$(s).addEventListener(t,drawDir)));
+addEventListener('claude:export',e=>e.detail.setRows('#dt',DIR.map(d=>({'الخط':d.n,'المصمم':d.by||'','النوع':CAT[d.c]||'','شخصي':d.pers===1?'مسموح':'','تجاري':d.com===1?'مسموح':'','السعر':d.price||'','الرابط':d.url||''}))));
+
+/* ---------- start ---------- */
+const ready=(async()=>{
+  const[google,local,cat,latin]=await Promise.all([getJSON('fonts/google.json'),getJSON('fonts/local.json'),getJSON('fonts/catalog.json'),getJSON('fonts/google-latin.json')]);
+  for(const[n,c,ws,des]of google||[])for(const w of ws)VAR.ar.push({n,c,w,g:'google',des});
+  for(const f of local||[]){if(f.g!=='extra')f.c=f.g==='alif'?ALIF[f.n][2]:f.g==='rasti'?'sans':f.g==='arabeyes'?'disp':(KCAT[f.n]||'naskh');VAR.ar.push({...f})}
+  for(const[n,g,c]of SYS)if(hasSys(n,false))for(const w of[400,700])VAR.ar.push({n,c,w,g});
+  for(const[n,c,ws,its,des,lic]of latin||[]){for(const w of ws)VAR.en.push({n,c,w,g:'google',des,lic});for(const w of its)VAR.en.push({n,c,w,it:1,g:'google',des,lic})}
+  for(const[n,g,c]of SYS_EN)if(hasSys(n,true))for(const w of[400,700])VAR.en.push({n,c,w,g});
+  VARS=VAR[LANG];
+  DIRS.ar=buildDir(google||[],local||[],cat,SYS);
+  DIRS.en=buildDir(latin||[],[],[],SYS_EN);
+  showDir();
+  $('#cnt').textContent=new Set(VAR.ar.map(v=>v.n)).size+' خط عربي و'+new Set(VAR.en.map(v=>v.n)).size+' خط إنجليزي في جهازك';
+})();
 async function demo(){
-  const text='حروف عربية';
-  const f=await face('Aref Ruqaa',700,text);
+  const en=LANG==='en',text=en?'Font Finder':'حروف عربية',fam=en?'Playfair Display':'Aref Ruqaa';
+  const f=await gface(fam,700,text);
   const c=mk(1000,360),x=c.getContext('2d');
-  x.fillStyle='#6b1d2a';x.fillRect(0,0,1000,360);
-  x.fillStyle='#f4ead8';x.font='700 150px "'+(f||'serif')+'"';x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle=en?'#0f3d3a':'#6b1d2a';x.fillRect(0,0,1000,360);
+  x.fillStyle='#f4ead8';x.font='700 '+(en?130:150)+'px "'+(f||'serif')+'"';x.direction=en?'ltr':'rtl';x.textAlign='center';x.textBaseline='middle';
   x.fillText(text,500,175);
   setSource(c,1000,360);
-  if(!$('#txt').value)$('#txt').value=text;
+  $('#txt').value=text;
+  $('#demo').textContent='المثال الحالي صورة مكتوبة بخط «'+fam+'»، ارفعي صورتك مكانها.';
   $('#demo').hidden=false;
   await run();
 }
-window.__ff={run,setSource,get last(){return last},render,face,mk,set text(t){$('#txt').value=t}};
+function setLang(l){
+  if(busy||l===LANG)return;
+  LANG=l;VARS=VAR[l];
+  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const t=$('#txt');t.dir=l==='en'?'ltr':'rtl';t.placeholder=l==='en'?'e.g. Hello World':'مثل: حروف عربية';
+  $('#res').hidden=true;showDir();
+  if(!$('#demo').hidden)demo();else{t.value='';t.focus();say(l==='en'?'اكتبي الكلام الإنجليزي اللي في الجزء المحدد بنفس الحروف الكبيرة والصغيرة.':'اكتبي الكلام العربي اللي في الجزء المحدد.')}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>ready.then(()=>setLang(b.dataset.l))));
+window.__ff={MODE,setLang,get lang(){return LANG},run,setSource,get last(){return last},render,face,gface,fface,mk,get vars(){return VARS},set text(t){$('#txt').value=t},ready,hasSys};
 window.__ffReady=demo();
 }
 </script>
