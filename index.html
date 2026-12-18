@@ -15,12 +15,39 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--lap);color:#fff;padding:26px 0 24px}
+header{background:var(--lap);color:#fff;padding:22px 0 14px}
+.tabs{background:var(--lap);position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{color:#dfe4ff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 18px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current]{color:#fff;border-bottom-color:var(--sun)}
+.tabs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.off{display:none!important}
+#dseg{max-width:26em;margin-bottom:14px}
+.fl,.mfl{display:grid;gap:8px}
+.fi{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fi summary{cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;list-style:none}
+.fi summary::-webkit-details-marker{display:none}
+.fi summary::after{content:"";margin-inline-start:auto;flex:none;width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.fi[open] summary::after{transform:rotate(-135deg)}
+.fi[open]{border-color:var(--lap2)}
+.fi summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:12px}
+.fi .fn{font-weight:600;flex:none}
+.fi .fn small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.fi dl.info{margin:0;padding:4px 16px 14px;border-top:1px solid var(--line);padding-top:12px}
+.mfc summary{display:grid;grid-template-columns:12em minmax(0,1fr) auto}
+.mfc .smp{line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+@media(max-width:600px){.mfc summary{grid-template-columns:minmax(0,1fr) auto}.mfc .smp{grid-column:1/-1;grid-row:2}}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--lap2);display:inline-flex;align-items:center;gap:8px;min-height:44px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
+details.more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 h1{font:700 clamp(34px,5.5vw,48px)/1.1 "Reem Kufi",sans-serif;margin:0 0 6px}
 header p{margin:0;color:#dfe4ff;font-size:17px}
 h2{font:700 24px/1.25 "Reem Kufi",sans-serif;margin:0 0 14px}
 h2.sec{margin:0 0 16px}
-main>section{margin-top:28px}
+main>section{margin-top:24px}
 .panel{background:var(--card);border-radius:18px;padding:20px}
 .tool{display:grid;gap:20px}
 @media(min-width:900px){.tool{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
@@ -69,7 +96,8 @@ label{font-weight:600;display:block}
 .best .pc span{font:700 40px/1 "Reem Kufi",sans-serif;color:var(--lap2)}
 .best .pc small{color:var(--mut);font-size:14px}
 .meta{color:var(--mut);font-size:14px}
-dl.info{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;margin:16px 0;font-size:15px}
+dl.info{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;margin:10px 0 14px;font-size:15px}
+dl.info dd{unicode-bidi:plaintext;text-align:right}
 dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .y{color:var(--ok)}.n{color:var(--no)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -79,13 +107,6 @@ dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600;overflow-wrap:an
 .view .box{background:#fff;border-radius:10px;padding:8px;overflow:hidden;display:flex;justify-content:center}
 .view canvas{display:block;height:72px;width:auto;max-width:100%;object-fit:contain}
 #mf .seg{max-width:26em;margin-bottom:12px}
-.mfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.mfc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-.mfc .smp{line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 0 10px;color:var(--ink)}
-.mfc h3{font:600 16px/1.3 "IBM Plex Sans Arabic",sans-serif;margin:0;display:flex;justify-content:space-between;gap:8px}
-.mfc h3 small{color:var(--mut);font-weight:400;font-size:13px}
-.mfc dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:3px 10px;margin:0;font-size:13.5px;line-height:1.5}
-.mfc dt{color:var(--mut)}.mfc dd{margin:0;overflow-wrap:anywhere;text-align:start;unicode-bidi:plaintext}
 #mfmore{margin:14px auto 0;display:flex}
 #dir{}
 .dirbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
@@ -104,18 +125,20 @@ footer a{color:#fff;font-weight:600}
 footer p{margin:6px 0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="wrap">
   <h1>وش هذا الخط؟</h1>
-  <p>ارفعي صورة فيها كلام، ونطلع لك أقرب 10 خطوط لها.</p>
 </div></header>
+<nav class="tabs" aria-label="أقسام الموقع"><div class="wrap">
+  <a href="#find" data-t="find" aria-current="page">البحث بالصورة</a>
+  <a href="#mine-fonts" data-t="mf">خطوط جهازي</a>
+  <a href="#fonts" data-t="dir">دليل الخطوط</a>
+</div></nav>
 
 <main class="wrap" id="top">
-  <section class="tool panel">
+  <section class="tool panel" data-p="find">
     <div class="pic">
       <div class="drop" id="drop">
         <canvas id="stage" width="1000" height="360" tabindex="0" aria-label="الصورة: اسحبي لتحديد الكلمات"></canvas>
@@ -130,7 +153,7 @@ footer p{margin:6px 0}
     </div>
 
     <div class="side">
-      <div class="seg" role="group" aria-label="لغة الخط"><button type="button" class="on" data-l="ar" aria-pressed="true">خط عربي</button><button type="button" data-l="en" aria-pressed="false">خط إنجليزي</button></div>
+      <div class="seg" id="lseg" role="group" aria-label="لغة الخط"><button type="button" class="on" data-l="ar" aria-pressed="true">خط عربي</button><button type="button" data-l="en" aria-pressed="false">خط إنجليزي</button></div>
       <label for="txt">الكلام اللي في الصورة</label>
       <input id="txt" type="text" dir="rtl" autocomplete="off" placeholder="مثل: حروف عربية">
       <p class="hint" id="ocr" aria-live="polite"></p>
@@ -142,14 +165,16 @@ footer p{margin:6px 0}
     </div>
   </section>
 
-  <section id="res" hidden>
+  <section id="res" data-p="find" hidden>
     <div class="vd" id="vd"><h2 id="vh"></h2><p id="vp"></p></div>
     <div class="best panel">
       <div class="binfo">
         <p class="nm" id="bn"></p>
         <p class="pc"><span id="bp"></span><small>قربه من صورتك</small></p>
-        <dl class="info" id="bi"></dl>
-        <div class="links" id="blinks"></div>
+        <details class="more"><summary>معلومات الخط</summary>
+          <dl class="info" id="bi"></dl>
+          <div class="links" id="blinks"></div>
+        </details>
       </div>
       <div class="views">
         <div class="view"><b>صورتك</b><div class="box" id="vt"></div></div>
@@ -161,7 +186,7 @@ footer p{margin:6px 0}
     <div class="top" id="top10"></div>
   </section>
 
-  <section id="mf">
+  <section id="mf" data-p="mf">
     <h2 class="sec">جرّبي خطوط جهازك</h2>
     <button class="btn pri" id="mfgo" type="button">اعرضي خطوط جهازي</button>
     <p class="hint" id="mfmsg" aria-live="polite"></p>
@@ -178,15 +203,15 @@ footer p{margin:6px 0}
     </div>
   </section>
 
-  <section id="dir">
-    <h2 class="sec" id="dh">دليل الخطوط العربية</h2>
+  <section id="dir" data-p="dir">
+    <div class="seg" id="dseg" role="group" aria-label="لغة الدليل"><button type="button" class="on" data-l="ar" aria-pressed="true">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false">الخطوط الإنجليزية</button></div>
     <div class="stats" id="stats"></div>
     <div class="dirbar">
       <input id="q" type="search" placeholder="ابحثي باسم الخط أو المصمم" aria-label="بحث في الدليل">
       <select id="fp" aria-label="السعر"><option value="">كل الخطوط</option><option value="free">مجانية</option><option value="paid">مدفوعة</option><option value="sys">مع ويندوز أو ماك</option></select>
       <select id="fu" aria-label="الاستخدام"><option value="">أي استخدام</option><option value="com">مسموح تجاريًا مجانًا</option></select>
     </div>
-    <div class="scroll"><table class="stack" id="dt"><thead><tr><th>الخط</th><th>شخصي</th><th>تجاري</th><th>السعر</th><th>المصدر</th></tr></thead><tbody></tbody></table></div>
+    <div class="fl" id="dt"></div>
     <p class="hint" id="dnote"></p>
     <button class="btn" id="dmore" type="button" hidden style="margin:14px auto 0;display:flex">عرض خطوط أكثر</button>
   </section>
@@ -763,27 +788,24 @@ function buildDir(google,local,cat,sys){
   return D;
 }
 function showDir(){
-  const D=DIR=DIRS[LANG]||[];
-  $('#dh').textContent=LANG==='en'?'دليل الخطوط الإنجليزية':'دليل الخطوط العربية';
+  const D=DIR=DIRS[dirL]||[];
   const nf=D.filter(d=>d.kind==='free').length,np=D.filter(d=>d.kind==='paid').length,ns=D.filter(d=>d.kind==='sys').length;
   $('#stats').innerHTML=`<div><b>${D.length}</b>خط في الدليل</div><div><b>${nf}</b>مجاني</div><div><b>${np}</b>مدفوع</div><div><b>${ns}</b>مع ويندوز أو ماك</div>`;
   drawDir();
 }
-let dirN=30;
+let dirN=30,dirL='ar';
+$('#dseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dirL=b.dataset.l;dirN=30;document.querySelectorAll('#dseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});showDir()});
 function drawDir(){
   const q=$('#q').value.trim().toLowerCase(),fp=$('#fp').value,fu=$('#fu').value;
   const L=DIR.filter(d=>(!q||(d.n+' '+(d.ar||'')+' '+(d.by||'')).toLowerCase().includes(q))&&(!fp||d.kind===fp)&&(!fu||(d.com===1&&d.kind!=='paid')));
-  const yn=x=>x===1?'<span class="y">مسموح</span>':x===0?'<span class="n">لا</span>':x==='buy'?'<span>بعد الشراء</span>':'';
-  $('#dt tbody').innerHTML=L.slice(0,dirN).map(d=>`<tr>
-    <td><span class="fn">${esc(d.n)}${d.ar?' · '+esc(d.ar):''}</span><span class="sub">${esc(d.by||'')}</span></td>
-    <td>${yn(d.pers)}</td><td>${yn(d.com)}</td>
-    <td>${esc(d.price||'')}${d.lic?`<span class="sub">${esc(d.lic)}</span>`:''}</td>
-    <td>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src||'الموقع')}</a>`:esc(d.src||'')}${d.buy?` <a href="${esc(d.buy)}" target="_blank" rel="noopener">الشراء</a>`:''}</td></tr>`).join('');
+  const yn=x=>x===1?'<span class="y">مسموح</span>':x===0?'<span class="n">غير مسموح</span>':x==='buy'?'بعد الشراء':'';
+  $('#dt').innerHTML=L.slice(0,dirN).map(d=>`<details class="fi"><summary><span class="fn">${esc(d.n)}${d.ar?' · '+esc(d.ar):''}</span></summary>
+    <dl class="info"><dt>المصمم</dt><dd>${esc(d.by||'')}</dd><dt>الرخصة</dt><dd>${esc(d.lic||'')}</dd><dt>شخصي</dt><dd>${yn(d.pers)}</dd><dt>تجاري</dt><dd>${yn(d.com)}</dd><dt>السعر</dt><dd>${esc(d.price||'')}</dd>
+    <dt>الموقع</dt><dd>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src||'الموقع')}</a>`:esc(d.src||'')}${d.buy?` · <a href="${esc(d.buy)}" target="_blank" rel="noopener">الشراء</a>`:''}</dd></dl></details>`).join('');
   $('#dnote').textContent='';$('#dmore').hidden=L.length<=dirN;
 }
 $('#dmore').addEventListener('click',()=>{dirN+=60;drawDir()});
 ['input','change'].forEach(t=>['#q','#fp','#fu'].forEach(s=>$(s).addEventListener(t,()=>{dirN=30;drawDir()})));
-addEventListener('claude:export',e=>e.detail.setRows('#dt',DIR.map(d=>({'الخط':d.n,'المصمم':d.by||'','النوع':CAT[d.c]||'','شخصي':d.pers===1?'مسموح':'','تجاري':d.com===1?'مسموح':'','السعر':d.price||'','الرابط':d.url||''}))));
 
 /* ---------- start ---------- */
 const WT=[[/hairline|thin/i,100],[/extra ?light|ultra ?light/i,200],[/semi ?light|demi ?light|light/i,300],[/semi ?bold|demi ?bold/i,600],[/extra ?bold|ultra ?bold/i,800],[/black|heavy|fat/i,900],[/bold/i,700],[/medium/i,500]];
@@ -855,15 +877,15 @@ function mfDraw(){
   const t=$('#mft').value.trim()||(en?'The quick brown fox 0123':'حروف عربية جميلة ١٢٣');
   const L=MF[mfL].filter(F=>!q||F.n.toLowerCase().includes(q));
   $('#mfn').textContent=L.length+(en?' خط إنجليزي في جهازك':' خط عربي في جهازك');
-  $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<div class="mfc" data-i="${i}"><h3>${esc(F.n)}<small>${F.st.length} ${F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></h3>
-    <div class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</div><dl></dl></div>`).join('');
+  $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<details class="fi mfc" data-i="${i}"><summary><span class="fn">${esc(F.n)}<small>${F.st.length} ${F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span>
+    <span class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</span></summary><dl class="info"></dl></details>`).join('');
   $('#mfmore').hidden=L.length<=mfN;
-  $('#mfl').querySelectorAll('.mfc').forEach(async el=>{const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
+  $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
     const url=k.url||m[11]||m[12]||m[14]||'',lic=k.lic||m[13]||'',who=m[8]||m[9]||'';
     const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:`<dt>${a}</dt><dd></dd>`;
     el.querySelector('dl').innerHTML=row('المصمم',esc(who))+row('الرخصة',esc(lic.length>90?lic.slice(0,90)+'…':lic)+(m[14]&&m[14]!==url?` <a href="${esc(m[14])}" target="_blank" rel="noopener">نص الرخصة</a>`:''))
-      +row('الموقع',url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k.src||url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:'')+row('السعر',esc(k.price));
-  });
+      +row('الموقع',url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k.src||url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:'')+row('السعر',esc(k.price));if(!who&&!lic&&!url&&!k.price)el.querySelector('dl').innerHTML='<dd style="grid-column:1/-1;color:var(--mut)">ملف هذا الخط ما فيه معلومات عنه، وما لقيناه في دليلنا.</dd>';
+  }));
 }
 $('#mfgo').addEventListener('click',mfOpen);
 $('#mfseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mfL=b.dataset.l;mfN=40;document.querySelectorAll('#mfseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#mft').dir=mfL==='en'?'ltr':'rtl';mfDraw()});
@@ -900,12 +922,20 @@ async function demo(){
 function setLang(l){
   if(busy||l===LANG)return;
   LANG=l;VARS=VAR[l];
-  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#lseg button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const t=$('#txt');t.dir=l==='en'?'ltr':'rtl';t.placeholder=l==='en'?'e.g. Hello World':'مثل: حروف عربية';
-  $('#res').hidden=true;showDir();
+  $('#res').hidden=true;
   if(!$('#demo').hidden)demo();else{t.value='';t.focus();say(l==='en'?'اكتبي الكلام الإنجليزي اللي في الجزء المحدد بنفس الحروف الكبيرة والصغيرة.':'اكتبي الكلام العربي اللي في الجزء المحدد.')}
 }
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>ready.then(()=>setLang(b.dataset.l))));
+document.querySelectorAll('#lseg button').forEach(b=>b.addEventListener('click',()=>ready.then(()=>setLang(b.dataset.l))));
+/* tabs */
+const TABS={find:'find','mine-fonts':'mf',fonts:'dir'};
+function tab(){
+  const t=TABS[location.hash.slice(1)]||'find';
+  document.querySelectorAll('[data-p]').forEach(el=>el.classList.toggle('off',el.dataset.p!==t));
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',()=>{tab();scrollTo(0,0)});tab();
 window.__ff={MODE,readText,addMine,rec,ctc,fix,lex,rtl,setLang,get lang(){return LANG},run,setSource,get last(){return last},render,face,gface,fface,mk,get vars(){return VARS},set text(t){$('#txt').value=t},ready,hasSys};
 window.__ffReady=demo();
 }
