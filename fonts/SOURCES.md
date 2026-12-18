@@ -47,14 +47,7 @@ Every font below is redistributed under its own free license. Files are subset t
 | Anti | Khaled Hosny (Alif Type) | https://github.com/aliftype/anti | AGPL-3.0 |
 | AQ Normal Sans | AzadQalam | https://github.com/AzadQalam/normal-sans | OFL-1.1 |
 | Arad | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
-| AradFD | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
-| AradFDVF | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
-| AradNL | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
-| AradNLVF | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
-| AradVF | Mohammad Darvishi | https://github.com/MohamadDarvishi/Arad | OFL-1.1 |
 | Ario | Mohammad Darvishi | https://github.com/MohamadDarvishi/Ario | OFL-1.1 |
-| ArioFaNum | Mohammad Darvishi | https://github.com/MohamadDarvishi/Ario | OFL-1.1 |
-| ArioNonEn | Mohammad Darvishi | https://github.com/MohamadDarvishi/Ario | OFL-1.1 |
 | Astrolabe | Khaled Hosny (Alif Type) | https://github.com/aliftype/astrolabe | AGPL-3.0 |
 | Atiq | Khaled Hosny (Alif Type) | https://github.com/aliftype/atiq | AGPL-3.0 |
 | AzarMehrMonospaced | opentypeshop (published by Amin Abedi) | https://github.com/aminabedi68/AzarMehrMonospaced | OFL-1.1 |
@@ -62,26 +55,12 @@ Every font below is redistributed under its own free license. Files are subset t
 | Behdad | Mohammad Saleh Souzanchi (font-store) | https://github.com/font-store/BehdadFont | OFL-1.1 |
 | Dastkhat | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Arabic | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Arabic ArNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Arabic NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Bar | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Bar FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Bar NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat BarDots | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat BarDots FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat BarDots NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Diamond | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Diamond FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Diamond NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Dots | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Dots FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Dots NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Mono | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | Dastkhat Round | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Round FaNum | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
-| Dastkhat Round NoEn | Dastyar | https://github.com/dastyar-io/dastkhat-font | OFL-1.1 |
 | DejaVu Sans | DejaVu fonts team | https://dejavu-fonts.github.io/ | Bitstream-Vera AND LicenseRef-Arev (DejaVu changes public domain) |
 | DejaVu Sans Mono | DejaVu fonts team | https://dejavu-fonts.github.io/ | Bitstream-Vera AND LicenseRef-Arev (DejaVu changes public domain) |
 | DigitalKhatt IndoPak | Amine Anane (DigitalKhatt) | https://github.com/DigitalKhatt/indopakfont | OFL-1.1 |
@@ -93,8 +72,6 @@ Every font below is redistributed under its own free license. Files are subset t
 | Elham | Sharif FarsiWeb Inc. | https://github.com/behnam/fonts-farsiweb | GPL-2.0 (FarsiWeb collection; fontlibrary lists Roya/Koodak/Terafik as Bitstream Vera) |
 | erfan | Erfan Kheyrollahi | https://github.com/ekm507/erfan-font | OFL-1.1 |
 | Estedad Mad | Mohammad Darvishi (based on Estedad) | https://github.com/MDarvishi5124/Estedad-Mad | OFL-1.1 |
-| Estedad Mad FD | Mohammad Darvishi (based on Estedad) | https://github.com/MDarvishi5124/Estedad-Mad | OFL-1.1 |
-| Estedad Mad NL | Mohammad Darvishi (based on Estedad) | https://github.com/MDarvishi5124/Estedad-Mad | OFL-1.1 |
 | Fandogh | Amin Abedi | https://github.com/aminabedi68/Fandogh | OFL-1.1 |
 | Farangis | rahimixyz | https://github.com/rahimixyz/persian-fonts-farangis-ghorbanali | OFL-1.1 |
 | Farbod | Mohammad Saleh Souzanchi (font-store) | https://github.com/font-store/FarbodFont | OFL-1.1 |
@@ -111,7 +88,6 @@ Every font below is redistributed under its own free license. Files are subset t
 | Iranian Sans | Hadi Navid, Hooman Mehr/Nevisa | https://fontlibrary.org/en/font/iranian-sans | Bitstream-Vera |
 | Iranian Serif | Hadi Navid, Hooman Mehr/Nevisa | https://fontlibrary.org/en/font/iranian-serif | Bitstream-Vera |
 | IranNastaliq | Original IranNastaliq; optimized by font-store | https://github.com/font-store/font-IranNastaliq | OFL-1.1 (as declared by font-store) |
-| IranNastaliq-Web | Original IranNastaliq; optimized by font-store | https://github.com/font-store/font-IranNastaliq | OFL-1.1 (as declared by font-store) |
 | IranSansZ | Hadi Navid, Hooman Mehr, Salman/Nevisa & Zeetova | https://fontlibrary.org/en/font/iransansz | Bitstream-Vera |
 | JawiAlkalami | MNH48 (derived from SIL Alkalami) | https://github.com/jawi-mnh48/jawifont | OFL-1.1 |
 | KacstArt | KACST | https://packages.debian.org/sid/fonts-kacst | GPL-2.0 (licenses/KACST-LICENSE.txt) |
@@ -139,10 +115,7 @@ Every font below is redistributed under its own free license. Files are subset t
 | Mehr Nastaliq Web | Mehr Type / Muhammad Zeeshan Nasar et al. | https://mehrtype.com/product/mehr-nastaliq-web/ | CC-BY-SA-4.0 |
 | Mikhak | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
 | Mikhak-DS1 | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
-| Mikhak-DS1-FD | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
 | Mikhak-DS2 | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
-| Mikhak-DS2-FD | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
-| Mikhak-FD | Amin Abedi | https://github.com/aminabedi68/Mikhak | OFL-1.1 |
 | MiladAzad | font-store | https://github.com/font-store/font-MiladAzad | OFL-1.1 |
 | Montserrat-Arabic | typeagm | https://github.com/typeagm/Montserrat-Arabic | OFL-1.1 |
 | Nafees | Mr. Jamil-ur-Rehman/Center For Research in Urdu Language Processing (CRULP) | https://fontlibrary.org/en/font/nafees-nastaleeq | CRULP font license (MIT-style; fontlibrary lists MIT) |
@@ -153,15 +126,11 @@ Every font below is redistributed under its own free license. Files are subset t
 | NoName Fixed Terminal | Idris Samawi Hamid (Arabic-Latin Modern Fixed), renamed by Alif Type | https://github.com/aliftype/noname-fixed | GUST-Font-License (LPPL-based; derivatives must be renamed) |
 | Noon | Mohammad Saleh Souzanchi (font-store) | https://github.com/font-store/NoonFont | OFL-1.1 |
 | Noqte | Mehdi Sadeghi | https://github.com/mehdisadeghi/Noqte | OFL-1.1 |
-| Noto Naskh Arabic UI | Google Noto / Monotype | https://github.com/notofonts/arabic | OFL-1.1 |
-| Noto Sans Arabic UI | Google Noto / Monotype | https://github.com/notofonts/arabic | OFL-1.1 |
 | Parsi Matn | Sajad Kazemi | https://github.com/SajadKazemi/parsimatn | OFL-1.1 |
 | Qashib | Khaled Hosny (Alif Type) | https://github.com/aliftype/qashib | AGPL-3.0 |
 | Rana Kufi | Khaled Hosny (Alif Type) | https://github.com/aliftype | AGPL-3.0 |
 | Raqq | Khaled Hosny (Alif Type) | https://github.com/aliftype | AGPL-3.0 |
 | RooyinFree | Mohammad Darvishi | https://github.com/MohamadDarvishi/Rooyin | OFL-1.1 |
-| RooyinFreeFaNum | Mohammad Darvishi | https://github.com/MohamadDarvishi/Rooyin | OFL-1.1 |
-| RooyinFreeNonEn | Mohammad Darvishi | https://github.com/MohamadDarvishi/Rooyin | OFL-1.1 |
 | Roya | Sharif FarsiWeb Inc. | https://github.com/behnam/fonts-farsiweb | GPL-2.0 (FarsiWeb collection; fontlibrary lists Roya/Koodak/Terafik as Bitstream Vera) |
 | Sahel | Saber Rastikerdar | https://github.com/rastikerdar | OFL-1.1 / Apache-2.0 |
 | Sahl Naskh | Khaled Hosny (fork of Droid Arabic Naskh) | https://github.com/khaledhosny/sahl-naskh | Apache-2.0 |
@@ -171,7 +140,6 @@ Every font below is redistributed under its own free license. Files are subset t
 | Shabnam | Saber Rastikerdar | https://github.com/rastikerdar | OFL-1.1 / Apache-2.0 |
 | Shahab | Mohammad Saleh Souzanchi (font-store) | https://github.com/font-store/ShahabFont | OFL-1.1 |
 | Sorena | Mohammad Darvishi | https://github.com/MohamadDarvishi/Sorena | OFL-1.1 |
-| SorenaFanum | Mohammad Darvishi | https://github.com/MohamadDarvishi/Sorena | OFL-1.1 |
 | Tanha | Saber Rastikerdar | https://github.com/rastikerdar | OFL-1.1 / Apache-2.0 |
 | Tavana | TDCMC | https://github.com/TDCMC/Tavana | OFL-1.1 |
 | Terafik | Sharif FarsiWeb Inc. | https://github.com/behnam/fonts-farsiweb | GPL-2.0 (FarsiWeb collection; fontlibrary lists Roya/Koodak/Terafik as Bitstream Vera) |
@@ -203,21 +171,6 @@ Every font below is redistributed under its own free license. Files are subset t
 | Unikurd Web | KurdIT Group | http://www.kurditgroup.org/node/1337 | GPL-3.0 (per Fedora kurdit-unikurd-web-fonts) |
 | unixel | Mohammad Darvishi | https://github.com/MDarvishi5124/Unixel | OFL-1.1 |
 | Vazir Code | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Extra Height | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Extra Height FD | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Extra Height FD-WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Extra Height WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code FD | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code FD-WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack Extra Height | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack Extra Height FD | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack Extra Height FD-WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack Extra Height WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack FD | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack FD-WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code Hack WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
-| Vazir Code WOL | Saber Rastikerdar | https://github.com/rastikerdar/vazir-code-font | Bitstream-Vera; Rastikerdar changes public domain |
 | vira | Sina Omrani | https://github.com/huzwares/Vira | OFL-1.1 (stated in README; no license file) |
 | VizhehAzad | font-store | https://github.com/font-store/font-VizhehAzad | OFL-1.1 |
 | XB Kayhan | Behnam/Irmug | https://fontlibrary.org/en/font/xb-kayhan | OFL-1.1 |
