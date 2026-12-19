@@ -144,10 +144,12 @@ td a{font-weight:600;color:var(--lap2)}
 footer{margin-top:40px;background:var(--lap);color:#e6e9ff;padding:16px 0;font-size:14px}
 footer a{color:#fff;font-weight:600}
 footer p{margin:6px 0}
-.fw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.fw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+footer .ct p,footer .nt{margin:0}
+footer .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 footer .by{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
 footer .so{display:flex;gap:16px}
-footer .nt{flex-basis:100%;font-size:13px;color:#c9cff5}
+footer .nt{font-size:13px;color:#c9cff5}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
@@ -249,9 +251,9 @@ footer .nt{flex-basis:100%;font-size:13px;color:#c9cff5}
 </main>
 
 <footer><div class="wrap fw">
-  <p class="by"><span data-en="Designed by Heba">صُمِّم بواسطة هبة</span>
+  <div class="ct"><p class="by"><span data-en="Designed by Heba">صُمِّم بواسطة هبة</span>
     <a href="https://wa.me/966557741080" target="_blank" rel="noopener" dir="ltr" aria-label="واتساب" data-en-al="WhatsApp">+966 55 774 1080</a></p>
-  <p class="so"><a href="https://www.tiktok.com/@heba4design" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/heba4design" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/heba4design" target="_blank" rel="noopener">Behance</a></p>
+  <p class="so"><a href="https://www.tiktok.com/@heba4design" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/heba4design" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/heba4design" target="_blank" rel="noopener">Behance</a></p></div>
   <p class="nt"><span data-en="Prices come from the makers' websites and may change">الأسعار مأخوذة من مواقع أصحابها وقد تتغير</span> · <a href="https://github.com/heba4design/arabic-font-finder/tree/main/fonts" target="_blank" rel="noopener" data-en="Licenses of hosted fonts">رخص الخطوط المستضافة</a></p>
 </div></footer>
 
@@ -948,7 +950,7 @@ function mfDraw(){
   $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<details class="fi mfc" data-i="${i}"><summary><span class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</span>
     <span class="fn"><b><bdi>${esc(F.n)}</bdi></b><small>${F.st.length} ${UI==='en'?(F.st.length>1?'styles':'style'):F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span></summary><dl class="info"></dl></details>`).join('');
   $('#mfmore').hidden=L.length<=mfN;
-  $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(el.open)el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
+  $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(el.open)$('#mfl').querySelectorAll('.mfc[open]').forEach(o=>{if(o!==el)o.open=false});if(el.open)el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
     const url=k.url||m[11]||m[12]||m[14]||'',lic=k.lic||m[13]||'',who=m[8]||m[9]||'';
     const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:`<dt>${a}</dt><dd></dd>`;
     el.querySelector('dl').innerHTML=row(ui_('المصمم','Designer'),esc(who))+row(ui_('الرخصة','License'),esc(lic.length>90?lic.slice(0,90)+'…':lic)+(m[14]&&m[14]!==url?` <a href="${esc(m[14])}" target="_blank" rel="noopener">${ui_('نص الرخصة','License text')}</a>`:''))
