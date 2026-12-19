@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وش هذا الخط؟</title>
+<title>مكتشف الخطوط</title>
 <meta name="claude:search" content="A tool for designers to identify the Arabic or English font in an image. Upload a picture, select a line; the text is read automatically and drawn in hundreds of free Arabic fonts, about 1,250 Latin Google fonts, system fonts and, optionally, every font installed on the device; it shows the 10 closest fonts with their match percentage, license, source and price. Also a tester for the fonts installed on the device (Arabic and English tabs, with license, website and price) and a directory of Arabic fonts with prices. Arabic, right-to-left, deep blue header with saffron accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1230);--ink:light-dark(#11152e,#eceefa);--mut:light-dark(#5a607c,#a9aecb);--line:light-dark(#e1e4ee,#28305e);--card:light-dark(#f3f5fb,#151b45);--lap:#1c38b0;--lap2:light-dark(#1c38b0,#8ea2ff);--sun:#ffb703;--ok:light-dark(#137a46,#5fd69a);--no:light-dark(#c0263f,#ff7d93)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +17,12 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{background:var(--lap);color:#fff;padding:22px 0 14px}
 .tabs{background:var(--lap);position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs .wrap{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.tabs a.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:19px;padding:8px 0;border:0;white-space:nowrap}
+.tl{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.ui{margin-inline-start:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ui:hover{background:rgba(255,255,255,.12)}.ui:focus-visible{outline:3px solid var(--sun)}
+@media(max-width:700px){.tl{order:3;width:100%}.tabs .tl a{padding:10px 12px;font-size:15px}}
 .tabs a{color:#dfe4ff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 18px;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs a:hover{color:#fff}
 .tabs a[aria-current]{color:#fff;border-bottom-color:var(--sun)}
@@ -53,9 +58,9 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--lap2);display:in
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 details.more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-h1{font:700 clamp(34px,5.5vw,48px)/1.1 "Reem Kufi",sans-serif;margin:0 0 6px}
+h1{font:700 clamp(34px,5.5vw,48px)/1.1 "IBM Plex Sans Arabic",sans-serif;margin:0 0 6px}
 header p{margin:0;color:#dfe4ff;font-size:17px}
-h2{font:700 24px/1.25 "Reem Kufi",sans-serif;margin:0 0 14px}
+h2{font:700 22px/1.3 "IBM Plex Sans Arabic",sans-serif;margin:0 0 14px}
 h2.sec{margin:0 0 16px}
 main>section{margin-top:24px}
 .panel{background:var(--card);border-radius:18px;padding:20px}
@@ -101,17 +106,17 @@ label{font-weight:600;display:block}
 .card canvas{max-width:100%;max-height:56px}
 .card .nr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .card b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
-.card .pct{font:700 20px/1 "Reem Kufi",sans-serif;color:var(--lap2);white-space:nowrap}
+.card .pct{font:700 20px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--lap2);white-space:nowrap}
 .card .rk{color:var(--mut);font-size:13px}
 .best{display:grid;gap:22px;margin-bottom:28px;scroll-margin-top:16px}
 @media(min-width:900px){.best{grid-template-columns:minmax(0,20em) minmax(0,1fr)}}
-.best .nm{font:700 28px/1.2 "Reem Kufi",sans-serif;margin:0;overflow-wrap:anywhere}
+.best .nm{font:700 28px/1.2 "IBM Plex Sans Arabic",sans-serif;margin:0;overflow-wrap:anywhere}
 .best .pc{margin:8px 0 0;display:flex;align-items:baseline;gap:10px}
-.best .pc span{font:700 40px/1 "Reem Kufi",sans-serif;color:var(--lap2)}
+.best .pc span{font:700 40px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--lap2)}
 .best .pc small{color:var(--mut);font-size:14px}
 .meta{color:var(--mut);font-size:14px}
 dl.info{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;margin:10px 0 14px;font-size:15px}
-dl.info dd{unicode-bidi:plaintext;text-align:right}
+dl.info dd{unicode-bidi:plaintext;text-align:right}[dir=ltr] dl.info dd{text-align:left}
 dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .y{color:var(--ok)}.n{color:var(--no)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -129,7 +134,7 @@ dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600;overflow-wrap:an
 .dirbar input,.dirbar select{min-height:44px;font:16px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
 .dirbar input{flex:1 1 16em}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 14px}
-.stats div{font-size:14px;color:var(--mut)}.stats b{display:block;font:700 30px/1.1 "Reem Kufi",sans-serif;color:var(--ink)}
+.stats div{font-size:14px;color:var(--mut)}.stats b{display:block;font:700 30px/1.1 "IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600}
@@ -139,124 +144,140 @@ td a{font-weight:600;color:var(--lap2)}
 footer{margin-top:40px;background:var(--lap);color:#e6e9ff;padding:16px 0;font-size:14px}
 footer a{color:#fff;font-weight:600}
 footer p{margin:6px 0}
+.fw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+footer .by{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
+footer .so{display:flex;gap:16px}
+footer .nt{flex-basis:100%;font-size:13px;color:#c9cff5}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>وش هذا الخط؟</h1>
-</div></header>
-<nav class="tabs" aria-label="أقسام الموقع"><div class="wrap">
-  <a href="#find" data-t="find" aria-current="page">البحث بالصورة</a>
-  <a href="#mine-fonts" data-t="mf">خطوط جهازي</a>
-  <a href="#fonts" data-t="dir">دليل الخطوط</a>
+<nav class="tabs" aria-label="أقسام الموقع" data-en-al="Site sections"><div class="wrap">
+  <a class="logo" href="#find" aria-label="مكتشف الخطوط" data-en-al="Font Finder"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="none" stroke="#f2b705" stroke-width="3.5"/><path d="M26.5 26.5 L35 35" stroke="#f2b705" stroke-width="4.5" stroke-linecap="round"/><text x="17" y="23" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="17" fill="#fff">خ</text></svg><span data-en="Font Finder">مكتشف الخطوط</span></a>
+  <div class="tl">
+    <a href="#find" data-t="find" aria-current="page" data-en="Search by image">البحث بالصورة</a>
+    <a href="#mine-fonts" data-t="mf" data-en="My fonts">خطوط جهازي</a>
+    <a href="#fonts" data-t="dir" data-en="Font directory">دليل الخطوط</a>
+  </div>
+  <button class="ui" id="ui" type="button" lang="en">English</button>
 </div></nav>
 
 <main class="wrap" id="top">
   <section class="tool panel" data-p="find">
     <div class="pic">
       <div class="drop" id="drop">
-        <canvas id="stage" width="1000" height="360" tabindex="0" aria-label="الصورة: اسحبي لتحديد الكلمات"></canvas>
+        <canvas id="stage" width="1000" height="360" tabindex="0" aria-label="الصورة: اسحب عليها لتحديد الكلمات" data-en-al="Image: drag over it to select the words"></canvas>
       </div>
       <div class="bar-row">
-        <label class="btn" for="file">رفع صورة</label>
+        <label class="btn" for="file" data-en="Upload image">رفع صورة</label>
         <input id="file" type="file" accept="image/*" hidden>
-        <button class="btn" id="all" type="button">الصورة كلها</button>
-        <p class="hint">أو اسحبيها هنا أو الصقيها. وحدّدي سطر واحد بالسحب عليه.</p>
+        <button class="btn" id="all" type="button" data-en="Whole image">الصورة كاملة</button>
+        <p class="hint" data-en="Or drop it here or paste it, then drag over one line to select it.">أو اسحب الصورة إلى هنا أو الصقها، ثم حدِّد سطرًا واحدًا بالسحب عليه.</p>
       </div>
       <p class="hint" id="demo" hidden></p>
     </div>
 
     <div class="side">
-      <div class="seg" id="lseg" role="group" aria-label="لغة الخط"><button type="button" class="on" data-l="ar" aria-pressed="true">خط عربي</button><button type="button" data-l="en" aria-pressed="false">خط إنجليزي</button></div>
-      <label for="txt">الكلام اللي في الصورة</label>
-      <input id="txt" type="text" dir="rtl" autocomplete="off" placeholder="مثل: حروف عربية">
+      <div class="seg" id="lseg" role="group" aria-label="لغة الخط" data-en-al="Font language"><button type="button" class="on" data-l="ar" aria-pressed="true" data-en="Arabic font">خط عربي</button><button type="button" data-l="en" aria-pressed="false" data-en="English font">خط إنجليزي</button></div>
+      <label for="txt" data-en="Text in the image">النص الموجود في الصورة</label>
+      <input id="txt" type="text" dir="rtl" autocomplete="off" placeholder="مثال: حروف عربية">
       <p class="hint" id="ocr" aria-live="polite"></p>
-      <button class="btn go" id="go" type="button">ابحثي عن الخط</button>
+      <button class="btn go" id="go" type="button" data-en="Find the font">ابحث عن الخط</button>
       <div class="prog"><i id="pg"></i></div>
       <p id="msg" aria-live="polite"></p>
-      <button class="btn ghost" id="mine" type="button">+ أضيفي خطوط جهازي للبحث</button>
+      <button class="btn ghost" id="mine" type="button" data-en="+ Add my device fonts to the search">+ أضف خطوط جهازي إلى البحث</button>
       <p class="hint" id="minep" hidden></p>
     </div>
   </section>
 
   <section id="res" data-p="find" hidden>
     <div class="vd" id="vd"><h2 id="vh"></h2><p id="vp"></p>
-      <div class="else" id="else" hidden><span>ما لقيتيه؟ انسخي صورتك وجربيها هنا:</span>
-        <button class="btn sm" id="copyc" type="button">نسخ الصورة</button>
+      <div class="else" id="else" hidden><span data-en="Not found? Copy your image and try it here:">لم تجده؟ انسخ صورتك وجرّبها هنا:</span>
+        <button class="btn sm" id="copyc" type="button" data-en="Copy image">نسخ الصورة</button>
         <a class="btn sm" href="https://www.myfonts.com/pages/whatthefont" target="_blank" rel="noopener">WhatTheFont</a>
         <a class="btn sm" href="https://www.whatfontis.com/" target="_blank" rel="noopener">WhatFontIs</a>
       </div></div>
     <div class="best panel">
       <div class="binfo">
         <p class="nm" id="bn"></p>
-        <p class="pc"><span id="bp"></span><small>قربه من صورتك</small></p>
-        <details class="more"><summary>معلومات الخط</summary>
+        <p class="pc"><span id="bp"></span><small data-en="match with your image">نسبة التطابق مع صورتك</small></p>
+        <details class="more"><summary data-en="Font info">معلومات الخط</summary>
           <dl class="info" id="bi"></dl>
           <div class="links" id="blinks"></div>
         </details>
       </div>
       <div class="views">
-        <div class="view"><b>صورتك</b><div class="box" id="vt"></div></div>
-        <div class="view"><b>الخط</b><div class="box" id="vs"></div></div>
-        <div class="view"><b>فوق بعض</b><div class="box" id="vo"></div></div>
+        <div class="view"><b data-en="Your image">صورتك</b><div class="box" id="vt"></div></div>
+        <div class="view"><b data-en="Font">الخط</b><div class="box" id="vs"></div></div>
+        <div class="view"><b data-en="Overlaid">متراكبان</b><div class="box" id="vo"></div></div>
       </div>
     </div>
-    <h2 class="sec">أقرب 10 خطوط</h2>
+    <h2 class="sec" data-en="The 10 closest fonts">أقرب 10 خطوط</h2>
     <div class="top" id="top10"></div>
   </section>
 
   <section id="mf" data-p="mf">
-    <h2 class="sec">جرّبي خطوط جهازك</h2>
-    <button class="btn pri" id="mfgo" type="button">اعرضي خطوط جهازي</button>
+    <h2 class="sec" data-en="Try your device fonts">جرِّب خطوط جهازك</h2>
+    <button class="btn pri" id="mfgo" type="button" data-en="Show my fonts">اعرض خطوط جهازي</button>
     <p class="hint" id="mfmsg" aria-live="polite"></p>
     <div id="mfbox" hidden>
-      <div class="seg" id="mfseg" role="group" aria-label="نوع الخطوط"><button type="button" class="on" data-l="ar" aria-pressed="true">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false">الخطوط الإنجليزية</button></div>
-      <input id="mft" type="text" aria-label="النص اللي تبغين تعاينينه" placeholder="اكتبي النص اللي تبغين تعاينينه بخطوطك…">
+      <div class="seg" id="mfseg" role="group" aria-label="نوع الخطوط" data-en-al="Font type"><button type="button" class="on" data-l="ar" aria-pressed="true" data-en="Arabic fonts">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false" data-en="English fonts">الخطوط الإنجليزية</button></div>
+      <input id="mft" type="text" aria-label="نص المعاينة" placeholder="اكتب النص الذي تريد معاينته بخطوطك…" data-en-al="Preview text" data-en-ph="Type the text you want to preview in your fonts…">
       <div class="dirbar">
-        <input id="mfq" type="search" aria-label="بحث باسم الخط" placeholder="ابحثي باسم الخط أو الشركة">
-        <select id="mfz" aria-label="حجم الخط"><option value="24">صغير</option><option value="32" selected>متوسط</option><option value="44">كبير</option></select>
+        <input id="mfq" type="search" aria-label="البحث باسم الخط" placeholder="ابحث باسم الخط أو الشركة" data-en-al="Search by font name" data-en-ph="Search by font or company">
+        <select id="mfz" aria-label="حجم الخط" data-en-al="Font size"><option value="24" data-en="Small">صغير</option><option value="32" selected data-en="Medium">متوسط</option><option value="44" data-en="Large">كبير</option></select>
       </div>
       <p class="hint" id="mfn"></p>
       <div class="mfl" id="mfl"></div>
-      <button class="btn" id="mfmore" type="button" hidden>عرض خطوط أكثر</button>
+      <button class="btn" id="mfmore" type="button" hidden data-en="Show more fonts">عرض المزيد من الخطوط</button>
     </div>
   </section>
 
   <section id="dir" data-p="dir">
-    <div class="seg" id="dseg" role="group" aria-label="لغة الدليل"><button type="button" class="on" data-l="ar" aria-pressed="true">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false">الخطوط الإنجليزية</button></div>
+    <div class="seg" id="dseg" role="group" aria-label="لغة الدليل" data-en-al="Directory language"><button type="button" class="on" data-l="ar" aria-pressed="true" data-en="Arabic fonts">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false" data-en="English fonts">الخطوط الإنجليزية</button></div>
     <div class="stats" id="stats"></div>
     <div class="dirbar">
-      <input id="q" type="search" placeholder="ابحثي باسم الخط أو المصمم" aria-label="بحث في الدليل">
-      <select id="fp" aria-label="السعر"><option value="">كل الخطوط</option><option value="free">مجانية</option><option value="paid">مدفوعة</option><option value="sys">مع ويندوز أو ماك</option></select>
-      <select id="fu" aria-label="الاستخدام"><option value="">أي استخدام</option><option value="com">مسموح تجاريًا مجانًا</option></select>
+      <input id="q" type="search" placeholder="ابحث باسم الخط أو المصمم" aria-label="البحث في الدليل" data-en-ph="Search by font or designer" data-en-al="Search the directory">
+      <select id="fp" aria-label="السعر" data-en-al="Price"><option value="" data-en="All fonts">كل الخطوط</option><option value="free" data-en="Free">مجانية</option><option value="paid" data-en="Paid">مدفوعة</option><option value="sys" data-en="With Windows or Mac">مع ويندوز أو ماك</option></select>
+      <select id="fu" aria-label="الاستخدام" data-en-al="Use"><option value="" data-en="Any use">أي استخدام</option><option value="com" data-en="Free for commercial use">مجانية للاستخدام التجاري</option></select>
     </div>
     <div class="fl" id="dt"></div>
     <p class="hint" id="dnote"></p>
-    <button class="btn" id="dmore" type="button" hidden style="margin:14px auto 0;display:flex">عرض خطوط أكثر</button>
+    <button class="btn" id="dmore" type="button" hidden style="margin:14px auto 0;display:flex" data-en="Show more fonts">عرض المزيد من الخطوط</button>
   </section>
 </main>
 
-<footer><div class="wrap"><p>الأسعار من مواقع أصحابها وقد تتغير · <a href="https://github.com/heba4design/arabic-font-finder/tree/main/fonts" target="_blank" rel="noopener">رخص الخطوط المستضافة</a></p></div></footer>
+<footer><div class="wrap fw">
+  <p class="by"><span data-en="Designed by Heba">صُمِّم بواسطة هبة</span>
+    <a href="https://wa.me/966557741080" target="_blank" rel="noopener" dir="ltr" aria-label="واتساب" data-en-al="WhatsApp">+966 55 774 1080</a></p>
+  <p class="so"><a href="https://www.tiktok.com/@heba4design" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/heba4design" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/heba4design" target="_blank" rel="noopener">Behance</a></p>
+  <p class="nt"><span data-en="Prices come from the makers' websites and may change">الأسعار مأخوذة من مواقع أصحابها وقد تتغير</span> · <a href="https://github.com/heba4design/arabic-font-finder/tree/main/fonts" target="_blank" rel="noopener" data-en="Licenses of hosted fonts">رخص الخطوط المستضافة</a></p>
+</div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+let UI=localStorage.getItem('ff-ui')==='en'?'en':'ar';
+const ui_=(ar,en)=>UI==='en'?en:ar;
+const TRD={'مجاني':'Free','مع ويندوز':'With Windows','مع ماك':'With Mac','مع النظام':'Comes with the OS','يأتي مع ويندوز':'Comes with Windows','يأتي مع ماك':'Comes with Mac','غير معروض للبيع':'Not for sale','كاكست':'KACST','جهازك':'Your device','ويندوز':'Windows','ماك':'Mac','مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)':'King Abdulaziz City for Science and Technology (KACST)','مشروع عرب آيز Arabeyes':'Arabeyes project','صابر راستي كردار':'Saber Rastikerdar','خالد حسني (Alif Type)':'Khaled Hosny (Alif Type)'};
+const tr=x=>{if(UI!=='en'||!x||typeof x!=='string')return x;if(TRD[x])return TRD[x];return x.replace(/^من /,'From ').replace(/ للوزن/g,' per style').replace(/ للعائلة/g,' per family').replace(/، /g,', ')};
+const WNE={100:'Thin',200:'Extra Light',300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra Bold',900:'Black',1000:'Black'};
+const wn=w=>(UI==='en'?WNE:WN)[w]||w;
 const CAT={naskh:'نسخ',kufi:'كوفي',ruqaa:'رقعة',thuluth:'ثلث',diwani:'ديواني',nast:'نستعليق',maghribi:'مغربي',hand:'يدوي',sans:'حديث',serif:'حديث بزوائد',disp:'عناوين',mono:'ثابت العرض'};
-const WN={100:'رفيع جدًا',200:'رفيع',300:'خفيف',400:'عادي',500:'متوسط',600:'نص عريض',700:'عريض',800:'عريض جدًا',900:'أسود',1000:'أسود'};
-const GPL='مجاني ومسموح تجاريًا في التصاميم والمطبوعات. إذا عدّلتي ملف الخط أو وزّعتيه يبقى بنفس الرخصة.';
+const WN={100:'رفيع جدًا',200:'رفيع',300:'خفيف',400:'عادي',500:'متوسط',600:'شبه عريض',700:'عريض',800:'عريض جدًا',900:'أسود',1000:'أسود'};
+const GPL='مجاني ومسموح تجاريًا في التصاميم والمطبوعات. وإذا عُدِّل ملف الخط أو وُزِّع فيبقى بالرخصة نفسها.';
 const SRC={
   google:{tag:'Google',by:'Google Fonts',lic:'OFL',pers:1,com:1,price:'مجاني',note:'مجاني للاستخدام الشخصي والتجاري، ويُسمح بتضمينه في المواقع والتطبيقات وتعديله.'},
   kacst:{tag:'كاكست',by:'مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)',url:'https://packages.debian.org/sid/fonts-kacst',lic:'GPL 2',licf:'fonts/licenses/KACST-LICENSE.txt',pers:1,com:1,price:'مجاني',note:GPL},
   arabeyes:{tag:'Arabeyes',by:'مشروع عرب آيز Arabeyes',url:'https://packages.debian.org/sid/fonts-arabeyes',lic:'GPL 2',licf:'fonts/licenses/Arabeyes-GPL2.txt',pers:1,com:1,price:'مجاني',note:GPL},
   farsiweb:{tag:'FarsiWeb',by:'FarsiWeb',url:'https://packages.debian.org/sid/fonts-farsiweb',lic:'GPL 2',licf:'fonts/licenses/FarsiWeb-GPL2.txt',pers:1,com:1,price:'مجاني',note:GPL},
   rasti:{tag:'مجاني',by:'صابر راستي كردار',pers:1,com:1,price:'مجاني',note:'مجاني للاستخدام الشخصي والتجاري، ومسموح تضمينه في المواقع.'},
-  alif:{tag:'مجاني',by:'خالد حسني (Alif Type)',lic:'AGPL 3',pers:1,com:1,price:'مجاني',note:'مجاني ومسموح تجاريًا في التصاميم. إذا عدّلتي ملف الخط أو وزّعتيه يبقى بنفس الرخصة.'},
+  alif:{tag:'مجاني',by:'خالد حسني (Alif Type)',lic:'AGPL 3',pers:1,com:1,price:'مجاني',note:'مجاني ومسموح تجاريًا في التصاميم. وإذا عُدِّل ملف الخط أو وُزِّع فيبقى بالرخصة نفسها.'},
   extra:{tag:'مجاني',pers:1,price:'مجاني'},
-  dev:{tag:'جهازك',by:'',lic:'',pers:'',com:'',price:'',note:'خط مثبّت في جهازك. ما عندنا معلومات عنه، فتأكدي من رخصته من المكان اللي نزّلتيه منه.'},
-  win:{tag:'ويندوز',by:'يأتي مع ويندوز',lic:'مع النظام',pers:1,com:1,price:'مع ويندوز',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن ما يجوز نشر ملف الخط أو رفعه في موقع. لاستخدامه في موقع أو تطبيق يُشترى ترخيص من صاحبه.'},
-  mac:{tag:'ماك',by:'يأتي مع ماك',lic:'مع النظام',pers:1,com:1,price:'مع ماك',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن ما يجوز نشر ملف الخط أو رفعه في موقع.'}
+  dev:{tag:'جهازك',by:'',lic:'',pers:'',com:'',price:'',note:'خط مثبَّت في جهازك، وليس لدينا معلومات عنه؛ فتحقَّق من رخصته في المصدر الذي نزَّلته منه.'},
+  win:{tag:'ويندوز',by:'يأتي مع ويندوز',lic:'مع النظام',pers:1,com:1,price:'مع ويندوز',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن لا يجوز نشر ملف الخط أو رفعه على موقع. لاستخدامه في موقع أو تطبيق يُشترى ترخيص من صاحبه.'},
+  mac:{tag:'ماك',by:'يأتي مع ماك',lic:'مع النظام',pers:1,com:1,price:'مع ماك',note:'استخدامه في التصاميم والمطبوعات مسموح، لكن لا يجوز نشر ملف الخط أو رفعه على موقع.'}
 };
 const RASTI={Sahel:['https://github.com/rastikerdar/sahel-font','OFL','Sahel'],Samim:['https://github.com/rastikerdar/samim-font','OFL','Samim'],Shabnam:['https://github.com/rastikerdar/shabnam-font','OFL','Shabnam'],Gandom:['https://github.com/rastikerdar/gandom-font','OFL','Gandom'],Tanha:['https://github.com/rastikerdar/tanha-font','Apache 2 وملكية عامة','Tanha'],Nahid:['https://github.com/rastikerdar/nahid-font','Apache 2 وملكية عامة','Nahid']};
 const ALIF={Raqq:['https://github.com/aliftype/raqq','Raqq-AGPL3','ruqaa'],'Rana Kufi':['https://github.com/aliftype/rana-kufi','RanaKufi-AGPL3','kufi']};
@@ -305,9 +326,9 @@ function drawStage(){
 function pt(e){const r=stage.getBoundingClientRect();return{x:Math.max(0,Math.min(stage.width,(e.clientX-r.left)*stage.width/r.width)),y:Math.max(0,Math.min(stage.height,(e.clientY-r.top)*stage.height/r.height))}}
 stage.addEventListener('pointerdown',e=>{if(!src)return;stage.setPointerCapture(e.pointerId);drag=pt(e);sel={x:drag.x,y:drag.y,w:0,h:0};drawStage()});
 stage.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);sel={x:Math.min(p.x,drag.x),y:Math.min(p.y,drag.y),w:Math.abs(p.x-drag.x),h:Math.abs(p.y-drag.y)};drawStage()});
-const endDrag=()=>{if(!drag)return;drag=null;if(sel&&(sel.w<8||sel.h<8))sel=null;drawStage();say(sel?'تم التحديد. تأكدي من النص واضغطي «قارني الخطوط».':'');if(sel)readText()};
+const endDrag=()=>{if(!drag)return;drag=null;if(sel&&(sel.w<8||sel.h<8))sel=null;drawStage();say(sel?ui_('تم التحديد. تأكد من النص ثم اضغط «ابحث عن الخط».','Selected. Check the text, then press “Find the font”.'):'');if(sel)readText()};
 stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-$('#all').addEventListener('click',()=>{sel=null;drawStage();say('بنقارن الصورة كلها.');readText()});
+$('#all').addEventListener('click',()=>{sel=null;drawStage();say(ui_('ستُقارَن الصورة كاملة.','The whole image will be compared.'));readText()});
 let ocrLines=null,ocrW=null,ocrL='',ocrN=0,dirty=false;
 $('#txt').addEventListener('input',()=>{dirty=true});
 /* reading the text: PaddleOCR (PP-OCRv5) recognition models run in the browser */
@@ -365,9 +386,9 @@ function lines(I,b){ // split a selection into text lines by empty rows
 }
 async function readText(){
   if(!src)return;const my=++ocrN,o=$('#ocr');dirty=false;
-  o.textContent='أقرأ النص من الصورة…';
+  o.textContent=ui_('جارٍ قراءة النص من الصورة…','Reading the text in the image…');
   try{
-    const cv=crop(),I=ink(cv),b=box(I);if(!b){o.textContent='ما لقيت كلام واضح في التحديد.';return}
+    const cv=crop(),I=ink(cv),b=box(I);if(!b){o.textContent=ui_('لم يُعثر على نص واضح في التحديد.','No clear text found in the selection.');return}
     const en=LANG==='en',k=en?'la':'ar',parts=[],LS=lines(I,b);
     for(const L of LS){
       const pd=Math.round(L.h*.18),m=maskCanvas(I,{x:Math.max(0,L.x-pd),y:Math.max(0,L.y-pd),w:Math.min(I.w-Math.max(0,L.x-pd),L.w+2*pd),h:Math.min(I.h-Math.max(0,L.y-pd),L.h+2*pd)});
@@ -381,9 +402,9 @@ async function readText(){
     let t=parts.join(' ').replace(/\s+/g,' ').trim();
     if(!en)t=t.replace(/[^؀-ۿ0-9٠-٩ ]/g,'').replace(/\s+/g,' ').trim();
     if(dirty){o.textContent='';return}
-    if(t){$('#txt').value=t;o.textContent='قرأنا النص تلقائيًا. تأكدي إنه نفس حروف الصورة، وعدّليه إذا فيه غلط.'}
-    else o.textContent='ما قدرت أقرأ النص، اكتبيه بنفسك.';
-  }catch(e){console.error(e);if(my===ocrN)o.textContent='اكتبي الكلام اللي في الجزء المحدد.'}
+    if(t){$('#txt').value=t;o.textContent=ui_('قُرئ النص تلقائيًا. تأكد من مطابقته لحروف الصورة، وصحِّحه إن كان فيه خطأ.','The text was read automatically. Make sure it matches the letters in the image, and fix any mistakes.')}
+    else o.textContent=ui_('تعذّرت قراءة النص، فاكتبه بنفسك.','Couldn’t read the text. Please type it.');
+  }catch(e){console.error(e);if(my===ocrN)o.textContent=ui_('اكتب النص الموجود في الجزء المحدد.','Type the text in the selected area.')}
 }
 function crop(){
   const s=sel||{x:0,y:0,w:src.width,h:src.height};
@@ -391,10 +412,10 @@ function crop(){
   const c=mk(w,h);c.getContext('2d').drawImage(src,x,y,w,h,0,0,w,h);return c;
 }
 function loadFile(f){
-  if(!f||!/^image\//.test(f.type)){say('هذا الملف مو صورة.');return}
+  if(!f||!/^image\//.test(f.type)){say(ui_('هذا الملف ليس صورة.','This file is not an image.'));return}
   const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{setSource(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);$('#demo').hidden=true;$('#res').hidden=true;$('#txt').value='';say('اسحبي على الصورة لتحديد الكلمات، أو قارني الصورة كلها.');readText()};
-  im.onerror=()=>say('ما قدرت أفتح الصورة.');
+  im.onload=()=>{setSource(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);$('#demo').hidden=true;$('#res').hidden=true;$('#txt').value='';say(ui_('اسحب على الصورة لتحديد الكلمات، أو قارن الصورة كاملة.','Drag over the image to select the words, or compare the whole image.'));readText()};
+  im.onerror=()=>say(ui_('تعذّر فتح الصورة.','Couldn’t open the image.'));
   im.src=u;
 }
 $('#file').addEventListener('change',e=>loadFile(e.target.files[0]));
@@ -703,23 +724,23 @@ function render(name,w,text,it,S=110){
 async function run(opt={}){
   if(busy)return;
   const text=$('#txt').value.trim().replace(/\s+/g,' ');
-  if(!src){say('ارفعي صورة أول.');return}
-  if(!text){say('اكتبي الكلام اللي في الجزء المحدد أول.');$('#txt').focus();return}
+  if(!src){say(ui_('ارفع صورة أولًا.','Upload an image first.'));return}
+  if(!text){say(ui_('اكتب أولًا النص الموجود في الجزء المحدد.','First type the text in the selected area.'));$('#txt').focus();return}
   await ready;
   let cv=crop(),tx=text;
   { // several lines selected: compare the longest one
     const I=ink(cv),b=box(I),LS=b?lines(I,b):[];
     if(LS.length>1){
       const ol=ocrLines&&JSON.stringify(ocrLines.sel)===JSON.stringify(sel&&{...sel})&&ocrLines.parts.join(' ').replace(/\s+/g,' ').trim()===text?ocrLines:null;
-      if(!ol){say('في التحديد أكثر من سطر. حدّدي سطر واحد بس واكتبي كلامه.');return}
+      if(!ol){say(ui_('في التحديد أكثر من سطر. حدِّد سطرًا واحدًا فقط واكتب نصه.','The selection has more than one line. Select a single line and type its text.'));return}
       let bi=0;LS.forEach((L,i)=>{if(L.w*0+(ol.parts[i]||'').length>(ol.parts[bi]||'').length)bi=i});
       const L=LS[bi],pd=Math.round(L.h*.15),y=Math.max(0,L.y-pd),h=Math.min(cv.height-y,L.h+2*pd),c=mk(cv.width,h);c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
       cv=c;tx=ol.parts[bi].trim();
     }
   }
   const n=tx.split(' ').length,T=feat(cv,n);
-  if(!T){say('ما لقيت حروف واضحة في التحديد. جرّبي تحديد أوضح.');return}
-  busy=true;$('#go').disabled=true;prog(0);say('أحمّل الخطوط…');
+  if(!T){say(ui_('لم يُعثر على حروف واضحة في التحديد. جرِّب تحديدًا أوضح.','No clear letters in the selection. Try a clearer selection.'));return}
+  busy=true;$('#go').disabled=true;prog(0);say(ui_('جارٍ تحميل الخطوط…','Loading fonts…'));
   T.sig=0;
   if(MODE.blur&&T.bh<100){ // match the picture's softness using one plain font
     const ref=await gface('Noto Sans Arabic',400,text);
@@ -734,11 +755,11 @@ async function run(opt={}){
   if(LANG==='en'){ // two weights of every family first (light and bold), the rest later for the closest
     const by=new Map();for(const v of all){if(v.it)continue;if(!by.has(v.n))by.set(v.n,[]);by.get(v.n).push(v)}
     first=[];for(const vs of by.values()){const a=vs.reduce((p,q)=>Math.abs(q.w-400)<Math.abs(p.w-400)?q:p),b=vs.reduce((p,q)=>Math.abs(q.w-750)<Math.abs(p.w-750)?q:p);first.push(a);if(b!==a)first.push(b)}
-    say('أحمّل '+by.size+' خط…')}
+    say(ui_('جارٍ تحميل '+by.size+' خط…','Loading '+by.size+' fonts…'))}
   const vars=first.map(v=>({...v}));
   await loadAll(vars,text,f=>prog(f*.45));
   const ok=vars.filter(v=>v.f);
-  say('أقارن مع صورتك…');
+  say(ui_('جارٍ المقارنة بصورتك…','Comparing with your image…'));
   for(let i=0;i<ok.length;i++){
     const v=ok[i];v.C=feat(render(v.f,v.w,tx,v.it,MODE.cs),n,T,1);v.s=v.C?sim(T,v.C,2):0;if(v.C)v.C.lo=1;
     if(i%6===5){prog(.5+.35*i/ok.length);await tick()}
@@ -761,8 +782,8 @@ async function run(opt={}){
   list.sort((a,b)=>b.s-a.s);
   last={T,text:tx,list,cv,checked:fam.size,weights:ok.length};
   prog(1);busy=false;$('#go').disabled=false;
-  if(!list.length){say('ما قدرت أحمّل الخطوط. تأكدي من الإنترنت وجرّبي مرة ثانية.');return}
-  say('قارنّا '+fam.size+' خط ('+ok.length+' وزن).');
+  if(!list.length){say(ui_('تعذّر تحميل الخطوط. تأكد من الاتصال بالإنترنت وأعد المحاولة.','Couldn’t load the fonts. Check your internet connection and try again.'));return}
+  say(ui_('قورن '+fam.size+' خط ('+ok.length+' وزن).','Compared '+fam.size+' fonts ('+ok.length+' styles).'));
   verdict(list);showTop();pick(0);
   $('#res').hidden=false;
 }
@@ -785,18 +806,18 @@ function verdict(L){
   const en=LANG==='en',a=L[0],b=L[1]||{s:0},ties=en?[a]:L.filter(v=>a.s-v.s<.012);
   const same=en?a.s>=.93&&a.s-b.s>=.03:a.s>=TH&&(a.s-b.s>=MG||(ties.length>1&&a.s>=.92)),likely=!same&&(en?a.s>=.88&&a.s-b.s>=.015:a.s>=.8&&a.s-b.s>=.02);
   $('#vd').classList.toggle('near',!same&&!likely);$('#vd').classList.toggle('mid',likely);
-  const where=v=>v.g==='win'?' (موجود مع ويندوز)':v.g==='mac'?' (موجود مع ماك)':'';
-  if(same&&ties.length>1){$('#vh').textContent='لقيته! نفس الخط بالضبط';$('#vp').textContent=ties.map(v=>v.n+where(v)).join(' أو ')+'، نفس الشكل في هالحروف.'}
-  else if(same){$('#vh').textContent='لقيته! هذا نفس الخط بالضبط';$('#vp').textContent=a.n+where(a)+' · '+(WN[a.w]||a.w)}
-  else if(likely){$('#vh').textContent='غالبًا هذا هو الخط';$('#vp').textContent=a.n+where(a)+' · '+(WN[a.w]||a.w)}
-  else{$('#vh').textContent='ما لقيت نفس الخط بالضبط';$('#vp').textContent='هذي أقرب الخطوط له. إذا عندك الخط في جهازك أضيفي خطوط جهازك وابحثي مرة ثانية.'}
-  last.same=same;last.likely=likely;$('#else').hidden=same;$('#copyc').textContent='نسخ الصورة';
+  const where=v=>v.g==='win'?ui_(' (مع ويندوز)',' (comes with Windows)'):v.g==='mac'?ui_(' (مع ماك)',' (comes with Mac)'):'';
+  if(same&&ties.length>1){$('#vh').textContent=ui_('وُجد! الخط نفسه تمامًا','Found it! The exact font');$('#vp').textContent=ties.map(v=>v.n+where(v)).join(ui_(' أو ',' or '))+ui_('، وشكلها واحد في هذه الحروف.',' — they look the same in these letters.')}
+  else if(same){$('#vh').textContent=ui_('وُجد! هذا هو الخط نفسه تمامًا','Found it! This is the exact font');$('#vp').textContent=a.n+where(a)+' · '+wn(a.w)}
+  else if(likely){$('#vh').textContent=ui_('على الأرجح هذا هو الخط','Most likely this is the font');$('#vp').textContent=a.n+where(a)+' · '+wn(a.w)}
+  else{$('#vh').textContent=ui_('لم يُعثر على الخط نفسه تمامًا','The exact font wasn’t found');$('#vp').textContent=ui_('هذه أقرب الخطوط إليه. إن كان الخط في جهازك فأضف خطوط جهازك وابحث مجددًا.','These are the closest fonts. If the font is on your device, add your device fonts and search again.')}
+  last.same=same;last.likely=likely;$('#else').hidden=same;$('#copyc').textContent=ui_('نسخ الصورة','Copy image');
 }
 function thumb(v,H){const m=v.C.m,c=mk(m.width*H/m.height,H);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return c}
 const pct=v=>Math.max(0,Math.round(v.s*100))+'٪';
 function showTop(){
   const L=last.list.slice(0,10),el=$('#top10');
-  el.innerHTML=L.map((v,i)=>`<button type="button" class="card" data-i="${i}"><span class="im"></span><span class="nr"><b>${esc(v.n)}</b><span class="pct">${pct(v)}</span></span><span class="rk">${i+1} · ${esc(WN[v.w]||v.w)}${v.it?' مائل':''}</span></button>`).join('');
+  el.innerHTML=L.map((v,i)=>`<button type="button" class="card" data-i="${i}"><span class="im"></span><span class="nr"><b>${esc(v.n)}</b><span class="pct">${pct(v)}</span></span><span class="rk">${i+1} · ${esc(wn(v.w))}${v.it?ui_(' مائل',' italic'):''}</span></button>`).join('');
   el.querySelectorAll('.card').forEach((b,i)=>b.querySelector('.im').append(thumb(L[i],56)));
 }
 $('#top10').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){pick(+c.dataset.i);$('.best').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
@@ -804,9 +825,9 @@ function pick(i){
   const v=last.list[i],T=last.T,o=info(v);last.cur=v;
   document.querySelectorAll('.card').forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));
   $('#bn').textContent=v.n;$('#bp').textContent=pct(v);
-  const yn=x=>x===1?'<span class="y">مسموح</span>':x===0?'<span class="n">غير مسموح</span>':x==='buy'?'بعد الشراء':'';
-  $('#bi').innerHTML=`<dt>المصمم</dt><dd>${esc(o.by)}</dd><dt>الرخصة</dt><dd>${esc(o.lic)}</dd><dt>شخصي</dt><dd>${yn(o.pers)}</dd><dt>تجاري</dt><dd>${yn(o.com)}</dd><dt>السعر</dt><dd>${esc(o.price)}</dd>`;
-  $('#blinks').innerHTML=(o.dl?`<a class="btn pri" href="${esc(o.dl)}" target="_blank" rel="noopener">${v.g==='google'?'صفحة الخط وتحميله':'مصدر التحميل'}</a>`:'')+(o.licu?`<a class="btn" href="${esc(o.licu)}" target="_blank" rel="noopener">نص الرخصة</a>`:'');
+  const yn=x=>x===1?'<span class="y">'+ui_('مسموح','Allowed')+'</span>':x===0?'<span class="n">'+ui_('غير مسموح','Not allowed')+'</span>':x==='buy'?ui_('بعد الشراء','After purchase'):'';
+  $('#bi').innerHTML=`<dt>${ui_('المصمم','Designer')}</dt><dd>${esc(tr(o.by))}</dd><dt>${ui_('الرخصة','License')}</dt><dd>${esc(tr(o.lic))}</dd><dt>${ui_('الاستخدام الشخصي','Personal use')}</dt><dd>${yn(o.pers)}</dd><dt>${ui_('الاستخدام التجاري','Commercial use')}</dt><dd>${yn(o.com)}</dd><dt>${ui_('السعر','Price')}</dt><dd>${esc(tr(o.price))}</dd>`;
+  $('#blinks').innerHTML=(o.dl?`<a class="btn pri" href="${esc(o.dl)}" target="_blank" rel="noopener">${v.g==='google'?ui_('صفحة الخط وتحميله','Font page & download'):ui_('مصدر التحميل','Download source')}</a>`:'')+(o.licu?`<a class="btn" href="${esc(o.licu)}" target="_blank" rel="noopener">${ui_('نص الرخصة','License text')}</a>`:'');
   const th=mk(last.cv.width*144/last.cv.height,144);th.getContext('2d').drawImage(last.cv,0,0,th.width,th.height);$('#vt').replaceChildren(th);
   const fm=v.C.m,fc=mk(fm.width*144/fm.height,144);fc.getContext('2d').drawImage(fm,0,0,fc.width,fc.height);$('#vs').replaceChildren(fc);
   const H=144,W=Math.max(24,Math.min(1400,Math.round(H*T.asp))),a=sample(T.m,W,H),b=sample(v.C.m,W,H);
@@ -832,7 +853,7 @@ function buildDir(google,local,cat,sys){
 function showDir(){
   const D=DIR=DIRS[dirL]||[];
   const nf=D.filter(d=>d.kind==='free').length,np=D.filter(d=>d.kind==='paid').length,ns=D.filter(d=>d.kind==='sys').length;
-  $('#stats').innerHTML=`<div><b>${D.length}</b>خط في الدليل</div><div><b>${nf}</b>مجاني</div><div><b>${np}</b>مدفوع</div><div><b>${ns}</b>مع ويندوز أو ماك</div>`;
+  $('#stats').innerHTML=`<div><b>${D.length}</b>${ui_('خطًّا في الدليل','fonts in the directory')}</div><div><b>${nf}</b>${ui_('مجانية','free')}</div><div><b>${np}</b>${ui_('مدفوعة','paid')}</div><div><b>${ns}</b>${ui_('مع ويندوز أو ماك','with Windows or Mac')}</div>`;
   drawDir();
 }
 let dirN=30,dirL='ar';
@@ -840,10 +861,10 @@ $('#dseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function drawDir(){
   const q=$('#q').value.trim().toLowerCase(),fp=$('#fp').value,fu=$('#fu').value;
   const L=DIR.filter(d=>(!q||(d.n+' '+(d.ar||'')+' '+(d.by||'')).toLowerCase().includes(q))&&(!fp||d.kind===fp)&&(!fu||(d.com===1&&d.kind!=='paid')));
-  const yn=x=>x===1?'<span class="y">مسموح</span>':x===0?'<span class="n">غير مسموح</span>':x==='buy'?'بعد الشراء':'';
+  const yn=x=>x===1?'<span class="y">'+ui_('مسموح','Allowed')+'</span>':x===0?'<span class="n">'+ui_('غير مسموح','Not allowed')+'</span>':x==='buy'?ui_('بعد الشراء','After purchase'):'';
   $('#dt').innerHTML=L.slice(0,dirN).map(d=>`<details class="fi"><summary><span class="fn">${esc(d.n)}${d.ar?' · '+esc(d.ar):''}</span></summary>
-    <dl class="info"><dt>المصمم</dt><dd>${esc(d.by||'')}</dd><dt>الرخصة</dt><dd>${esc(d.lic||'')}</dd><dt>شخصي</dt><dd>${yn(d.pers)}</dd><dt>تجاري</dt><dd>${yn(d.com)}</dd><dt>السعر</dt><dd>${esc(d.price||'')}</dd>
-    <dt>الموقع</dt><dd>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src||'الموقع')}</a>`:esc(d.src||'')}${d.buy?` · <a href="${esc(d.buy)}" target="_blank" rel="noopener">الشراء</a>`:''}</dd></dl></details>`).join('');
+    <dl class="info"><dt>${ui_('المصمم','Designer')}</dt><dd>${esc(tr(d.by||''))}</dd><dt>${ui_('الرخصة','License')}</dt><dd>${esc(tr(d.lic||''))}</dd><dt>${ui_('الاستخدام الشخصي','Personal use')}</dt><dd>${yn(d.pers)}</dd><dt>${ui_('الاستخدام التجاري','Commercial use')}</dt><dd>${yn(d.com)}</dd><dt>${ui_('السعر','Price')}</dt><dd>${esc(tr(d.price||''))}</dd>
+    <dt>${ui_('الموقع','Website')}</dt><dd>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(tr(d.src)||ui_('الموقع','Website'))}</a>`:esc(tr(d.src||''))}${d.buy?` · <a href="${esc(d.buy)}" target="_blank" rel="noopener">${ui_('الشراء','Buy')}</a>`:''}</dd></dl></details>`).join('');
   $('#dnote').textContent='';$('#dmore').hidden=L.length<=dirN;
 }
 $('#dmore').addEventListener('click',()=>{dirN+=60;drawDir()});
@@ -853,10 +874,11 @@ $('#dmore').addEventListener('click',()=>{dirN+=60;drawDir()});
 const WT=[[/hairline|thin/i,100],[/extra ?light|ultra ?light/i,200],[/semi ?light|demi ?light|light/i,300],[/semi ?bold|demi ?bold/i,600],[/extra ?bold|ultra ?bold/i,800],[/black|heavy|fat/i,900],[/bold/i,700],[/medium/i,500]];
 const wOf=st=>{for(const[r,w]of WT)if(r.test(st))return w;return 400};
 const norm=n=>String(n||'').toLowerCase().replace(/\b(lt|std|pro|arabic|ar|regular)\b/g,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
-let mine=0;
+let mine=0,mineN=null;
+function mineTxt(){if(!mineN)return;$('#mine').textContent=ui_('✓ أُضيفت خطوط جهازك ('+mineN[0]+' عربي، '+mineN[1]+' إنجليزي)','✓ Your device fonts are added ('+mineN[0]+' Arabic, '+mineN[1]+' English)');$('#mine').disabled=true}
 async function addMine(){
-  if(!('queryLocalFonts' in window)){$('#minep').hidden=false;$('#minep').textContent='هالميزة تشتغل في Chrome أو Edge على الكمبيوتر فقط.';return}
-  let fl;try{fl=await localFonts()}catch(e){$('#minep').hidden=false;$('#minep').textContent='ما سمح المتصفح بقراءة الخطوط. اضغطي الزر مرة ثانية واختاري «سماح».';return}
+  if(!('queryLocalFonts' in window)){$('#minep').hidden=false;$('#minep').textContent=ui_('هذه الميزة تعمل في Chrome أو Edge على الحاسوب فقط.','This feature works only in Chrome or Edge on a computer.');return}
+  let fl;try{fl=await localFonts()}catch(e){$('#minep').hidden=false;$('#minep').textContent=ui_('لم يسمح المتصفح بقراءة الخطوط. اضغط الزر مرة أخرى واختر «السماح».','The browser didn’t allow reading your fonts. Press the button again and choose “Allow”.');return}
   await ready;
   const have={ar:new Set(VAR.ar.map(v=>v.n.toLowerCase())),en:new Set(VAR.en.map(v=>v.n.toLowerCase()))},fams={ar:new Set(),en:new Set()},cat=new Map((CATALOG||[]).map(c=>[norm(c.n),c]));
   for(const f of fl){
@@ -869,12 +891,12 @@ async function addMine(){
   const test=[...new Set(VAR.ar.filter(v=>v.g==='dev').map(v=>v.n))];let ok=0;
   await pool(test,8,async n=>{const v=VAR.ar.find(q=>q.n===n&&q.g==='dev'),f=await dface(v),y=f&&hasAll(f,v.w,v.it,'ابجد هوز');if(!y)VAR.ar=VAR.ar.filter(q=>q.n!==n||q.g!=='dev');else ok++});
   VARS=VAR[LANG];mine=1;localStorage.setItem('ff-mine','1');
-  $('#mine').textContent='✓ خطوط جهازك مضافة دايمًا ('+ok+' عربي، '+fams.en.size+' إنجليزي)';$('#mine').disabled=true;
+  mineN=[ok,fams.en.size];mineTxt();$('#mine').disabled=true;
 }
 $('#mine').addEventListener('click',()=>addMine());
 $('#copyc').addEventListener('click',async()=>{
-  try{const b=await new Promise(r=>last.cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#copyc').textContent='✓ انتسخت، الصقيها هناك'}
-  catch(e){$('#copyc').textContent='ما قدرت أنسخ، خذي لقطة شاشة'}
+  try{const b=await new Promise(r=>last.cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#copyc').textContent=ui_('✓ نُسخت، الصقها هناك','✓ Copied, paste it there')}
+  catch(e){$('#copyc').textContent=ui_('تعذّر النسخ، التقط صورة للشاشة','Couldn’t copy, take a screenshot')}
 });
 let CATALOG=null,LOCAL=null;
 const localFonts=()=>LOCAL||(LOCAL=queryLocalFonts().catch(e=>{LOCAL=null;throw e}));
@@ -906,9 +928,9 @@ function priceOf(fam){ // what we know about a font family by its name
 }
 let MF=null,mfL='ar',mfN=40;
 async function mfOpen(){
-  if(!('queryLocalFonts' in window)){$('#mfmsg').textContent='هالميزة تشتغل في Chrome أو Edge على الكمبيوتر فقط.';return}
-  let fl;try{fl=await localFonts()}catch(e){$('#mfmsg').textContent='ما سمح المتصفح بقراءة الخطوط. اضغطي الزر مرة ثانية واختاري «سماح».';return}
-  await ready;$('#mfmsg').textContent='أرتّب خطوطك…';
+  if(!('queryLocalFonts' in window)){$('#mfmsg').textContent=ui_('هذه الميزة تعمل في Chrome أو Edge على الحاسوب فقط.','This feature works only in Chrome or Edge on a computer.');return}
+  let fl;try{fl=await localFonts()}catch(e){$('#mfmsg').textContent=ui_('لم يسمح المتصفح بقراءة الخطوط. اضغط الزر مرة أخرى واختر «السماح».','The browser didn’t allow reading your fonts. Press the button again and choose “Allow”.');return}
+  await ready;$('#mfmsg').textContent=ui_('جارٍ ترتيب خطوطك…','Sorting your fonts…');
   const by=new Map();for(const f of fl){if(!by.has(f.family))by.set(f.family,[]);by.get(f.family).push(f)}
   const fams=[...by.entries()].map(([n,st])=>({n,st,reg:st.find(f=>/^(regular|normal|book|roman)$/i.test(f.style))||st.find(f=>!/italic|oblique/i.test(f.style))||st[0]}));
   fams.sort((a,b)=>a.n.localeCompare(b.n));
@@ -922,15 +944,15 @@ function mfDraw(){
   if(!MF)return;const q=$('#mfq').value.trim().toLowerCase(),z=$('#mfz').value,en=mfL==='en';
   const t=$('#mft').value.trim()||(en?'Font Finder':'حروف عربية');
   const L=MF[mfL].filter(F=>!q||F.n.toLowerCase().includes(q));
-  $('#mfn').textContent=L.length+(en?' خط إنجليزي في جهازك':' خط عربي في جهازك');
+  $('#mfn').textContent=L.length+(en?ui_(' خطًّا إنجليزيًا في جهازك',' English fonts on your device'):ui_(' خطًّا عربيًا في جهازك',' Arabic fonts on your device'));
   $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<details class="fi mfc" data-i="${i}"><summary><span class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</span>
-    <span class="fn"><b><bdi>${esc(F.n)}</bdi></b><small>${F.st.length} ${F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span></summary><dl class="info"></dl></details>`).join('');
+    <span class="fn"><b><bdi>${esc(F.n)}</bdi></b><small>${F.st.length} ${UI==='en'?(F.st.length>1?'styles':'style'):F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span></summary><dl class="info"></dl></details>`).join('');
   $('#mfmore').hidden=L.length<=mfN;
   $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(el.open)el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
     const url=k.url||m[11]||m[12]||m[14]||'',lic=k.lic||m[13]||'',who=m[8]||m[9]||'';
     const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:`<dt>${a}</dt><dd></dd>`;
-    el.querySelector('dl').innerHTML=row('المصمم',esc(who))+row('الرخصة',esc(lic.length>90?lic.slice(0,90)+'…':lic)+(m[14]&&m[14]!==url?` <a href="${esc(m[14])}" target="_blank" rel="noopener">نص الرخصة</a>`:''))
-      +row('الموقع',url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k.src||url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:'')+row('السعر',esc(k.price));if(!who&&!lic&&!url&&!k.price)el.querySelector('dl').innerHTML='<dd style="grid-column:1/-1;color:var(--mut)">ملف هذا الخط ما فيه معلومات عنه، وما لقيناه في دليلنا.</dd>';
+    el.querySelector('dl').innerHTML=row(ui_('المصمم','Designer'),esc(who))+row(ui_('الرخصة','License'),esc(lic.length>90?lic.slice(0,90)+'…':lic)+(m[14]&&m[14]!==url?` <a href="${esc(m[14])}" target="_blank" rel="noopener">${ui_('نص الرخصة','License text')}</a>`:''))
+      +row(ui_('الموقع','Website'),url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k.src||url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:'')+row(ui_('السعر','Price'),esc(tr(k.price)));if(!who&&!lic&&!url&&!k.price)el.querySelector('dl').innerHTML='<dd style="grid-column:1/-1;color:var(--mut)">'+ui_('لا يحتوي ملف هذا الخط على معلومات عنه، ولم نجده في دليلنا.','This font file has no information about it, and it isn’t in our directory.')+'</dd>';
   }));
 }
 $('#mfgo').addEventListener('click',mfOpen);
@@ -961,7 +983,7 @@ async function demo(){
   x.fillText(text,500,175);
   setSource(c,1000,360);
   $('#txt').value=text;
-  $('#demo').textContent='هذا مثال بخط '+fam+'، ارفعي صورتك مكانه.';
+  $('#demo').textContent=ui_('هذا مثال بخط '+fam+'، فارفع صورتك مكانه.','This is an example in '+fam+'. Upload your image instead.');
   $('#demo').hidden=false;
   await run();
 }
@@ -969,11 +991,27 @@ function setLang(l){
   if(busy||l===LANG)return;
   LANG=l;VARS=VAR[l];
   document.querySelectorAll('#lseg button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const t=$('#txt');t.dir=l==='en'?'ltr':'rtl';t.placeholder=l==='en'?'e.g. Hello World':'مثل: حروف عربية';
+  const t=$('#txt');t.dir=l==='en'?'ltr':'rtl';t.placeholder=l==='en'?ui_('مثال: Hello World','e.g. Hello World'):ui_('مثال: حروف عربية','e.g. حروف عربية');
   $('#res').hidden=true;
-  if(!$('#demo').hidden)demo();else{t.value='';t.focus();say(l==='en'?'اكتبي الكلام الإنجليزي اللي في الجزء المحدد بنفس الحروف الكبيرة والصغيرة.':'اكتبي الكلام العربي اللي في الجزء المحدد.')}
+  if(!$('#demo').hidden)demo();else{t.value='';t.focus();say(l==='en'?ui_('اكتب النص الإنجليزي الموجود في الجزء المحدد بالحروف الكبيرة والصغيرة نفسها.','Type the English text in the selected area, with the same capital and small letters.'):ui_('اكتب النص العربي الموجود في الجزء المحدد.','Type the Arabic text in the selected area.'))}
 }
 document.querySelectorAll('#lseg button').forEach(b=>b.addEventListener('click',()=>ready.then(()=>setLang(b.dataset.l))));
+/* interface language */
+function applyUI(){
+  const en=UI==='en',h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ar==null)el.dataset.ar=el.textContent;el.textContent=en?el.dataset.en:el.dataset.ar});
+  document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.arPh==null)el.dataset.arPh=el.placeholder;el.placeholder=en?el.dataset.enPh:el.dataset.arPh});
+  document.querySelectorAll('[data-en-al]').forEach(el=>{if(el.dataset.arAl==null)el.dataset.arAl=el.getAttribute('aria-label');el.setAttribute('aria-label',en?el.dataset.enAl:el.dataset.arAl)});
+  document.title=en?'Font Finder':'مكتشف الخطوط';
+  const b=$('#ui');b.textContent=en?'العربية':'English';b.lang=en?'ar':'en';
+  const t=$('#txt');t.placeholder=LANG==='en'?ui_('مثال: Hello World','e.g. Hello World'):ui_('مثال: حروف عربية','e.g. حروف عربية');
+  $('#msg').textContent='';$('#ocr').textContent='';mineTxt();
+  if(!$('#demo').hidden){const fam=LANG==='en'?'Playfair Display':'Aref Ruqaa';$('#demo').textContent=ui_('هذا مثال بخط '+fam+'، فارفع صورتك مكانه.','This is an example in '+fam+'. Upload your image instead.')}
+  if(last?.list&&!$('#res').hidden){verdict(last.list);showTop();pick(Math.max(0,last.list.indexOf(last.cur)))}
+  if(typeof DIR!=='undefined'&&DIR)showDir();if(MF)mfDraw();
+}
+$('#ui').addEventListener('click',()=>{UI=UI==='en'?'ar':'en';localStorage.setItem('ff-ui',UI);applyUI()});
+applyUI();
 /* tabs */
 const TABS={find:'find','mine-fonts':'mf',fonts:'dir'};
 function tab(){
