@@ -24,7 +24,10 @@ header{background:var(--lap);color:#fff;padding:22px 0 14px}
 .tabs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .off{display:none!important}
 #dseg{max-width:26em;margin-bottom:14px}
-.fl,.mfl{display:grid;gap:8px}
+.fl{display:grid;gap:8px}
+.mfl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
+@media(min-width:700px){.mfl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.mfl{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
 .fi{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .fi summary{cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;list-style:none}
 .fi summary::-webkit-details-marker{display:none}
@@ -35,9 +38,16 @@ header{background:var(--lap);color:#fff;padding:22px 0 14px}
 .fi .fn{font-weight:600;flex:none}
 .fi .fn small{display:block;color:var(--mut);font-weight:400;font-size:13px}
 .fi dl.info{margin:0;padding:4px 16px 14px;border-top:1px solid var(--line);padding-top:12px}
-.mfc summary{display:grid;grid-template-columns:12em minmax(0,1fr) auto}
-.mfc .smp{line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-@media(max-width:600px){.mfc summary{grid-template-columns:minmax(0,1fr) auto}.mfc .smp{grid-column:1/-1;grid-row:2}}
+.mfc{border-width:2px;border-radius:14px}
+.mfc:hover{border-color:var(--lap2)}
+.mfc[open]{grid-column:1/-1;border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset}
+.mfc summary{display:grid;gap:8px;padding:10px 12px 12px}
+.mfc summary::after{display:none}
+.mfc .smp{background:#fff;border-radius:8px;height:78px;display:flex;align-items:center;justify-content:center;padding:0 10px;line-height:1.3;white-space:nowrap;overflow:hidden;color:#11152e}
+.mfc[open] .smp{height:auto;min-height:96px;white-space:normal;text-align:center;padding:12px}
+.mfc .fn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.mfc .fn small{display:inline;white-space:nowrap}
+@media(max-width:600px){.mfc .smp{height:60px}}
 details.more{margin-top:14px}
 details.more summary{cursor:pointer;font-weight:600;color:var(--lap2);display:inline-flex;align-items:center;gap:8px;min-height:44px;list-style:none}
 details.more summary::-webkit-details-marker{display:none}
@@ -112,6 +122,8 @@ dl.info dt{color:var(--mut)}dl.info dd{margin:0;font-weight:600;overflow-wrap:an
 .view canvas{display:block;height:72px;width:auto;max-width:100%;object-fit:contain}
 #mf .seg{max-width:26em;margin-bottom:12px}
 #mfmore{margin:14px auto 0;display:flex}
+#mft{width:100%;font:24px/1.4 "IBM Plex Sans Arabic",sans-serif;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+#mft:focus{border-color:var(--lap2)}
 #dir{}
 .dirbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .dirbar input,.dirbar select{min-height:44px;font:16px "IBM Plex Sans Arabic",sans-serif;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px}
@@ -201,10 +213,10 @@ footer p{margin:6px 0}
     <p class="hint" id="mfmsg" aria-live="polite"></p>
     <div id="mfbox" hidden>
       <div class="seg" id="mfseg" role="group" aria-label="نوع الخطوط"><button type="button" class="on" data-l="ar" aria-pressed="true">الخطوط العربية</button><button type="button" data-l="en" aria-pressed="false">الخطوط الإنجليزية</button></div>
+      <input id="mft" type="text" aria-label="النص اللي تبغين تعاينينه" placeholder="اكتبي النص اللي تبغين تعاينينه بخطوطك…">
       <div class="dirbar">
-        <input id="mft" type="text" aria-label="جملة التجربة" placeholder="اكتبي جملة تجربينها">
         <input id="mfq" type="search" aria-label="بحث باسم الخط" placeholder="ابحثي باسم الخط أو الشركة">
-        <select id="mfz" aria-label="حجم الخط"><option value="26">صغير</option><option value="36" selected>متوسط</option><option value="52">كبير</option></select>
+        <select id="mfz" aria-label="حجم الخط"><option value="24">صغير</option><option value="32" selected>متوسط</option><option value="44">كبير</option></select>
       </div>
       <p class="hint" id="mfn"></p>
       <div class="mfl" id="mfl"></div>
@@ -908,13 +920,13 @@ async function mfOpen(){
 }
 function mfDraw(){
   if(!MF)return;const q=$('#mfq').value.trim().toLowerCase(),z=$('#mfz').value,en=mfL==='en';
-  const t=$('#mft').value.trim()||(en?'The quick brown fox 0123':'حروف عربية جميلة ١٢٣');
+  const t=$('#mft').value.trim()||(en?'Font Finder':'حروف عربية');
   const L=MF[mfL].filter(F=>!q||F.n.toLowerCase().includes(q));
   $('#mfn').textContent=L.length+(en?' خط إنجليزي في جهازك':' خط عربي في جهازك');
-  $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<details class="fi mfc" data-i="${i}"><summary><span class="fn">${esc(F.n)}<small>${F.st.length} ${F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span>
-    <span class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</span></summary><dl class="info"></dl></details>`).join('');
+  $('#mfl').innerHTML=L.slice(0,mfN).map((F,i)=>`<details class="fi mfc" data-i="${i}"><summary><span class="smp" dir="${en?'ltr':'rtl'}" style="font-family:'${esc(F.f)}';font-weight:${F.w};font-style:${F.it?'italic':'normal'};font-size:${z}px">${esc(t)}</span>
+    <span class="fn"><b><bdi>${esc(F.n)}</bdi></b><small>${F.st.length} ${F.st.length>2&&F.st.length<11?'أوزان':'وزن'}</small></span></summary><dl class="info"></dl></details>`).join('');
   $('#mfmore').hidden=L.length<=mfN;
-  $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
+  $('#mfl').querySelectorAll('.mfc').forEach(el=>el.addEventListener('toggle',async()=>{if(el.open)el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(!el.open||el.dataset.got)return;el.dataset.got=1;const F=L[+el.dataset.i],m=await fmeta(F.reg),k=priceOf(F.n);
     const url=k.url||m[11]||m[12]||m[14]||'',lic=k.lic||m[13]||'',who=m[8]||m[9]||'';
     const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:`<dt>${a}</dt><dd></dd>`;
     el.querySelector('dl').innerHTML=row('المصمم',esc(who))+row('الرخصة',esc(lic.length>90?lic.slice(0,90)+'…':lic)+(m[14]&&m[14]!==url?` <a href="${esc(m[14])}" target="_blank" rel="noopener">نص الرخصة</a>`:''))
