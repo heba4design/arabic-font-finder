@@ -19,7 +19,7 @@ header{background:var(--lap);color:#fff;padding:22px 0 14px}
 .tabs{background:var(--lap);position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .tabs .wrap{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
 .tabs a.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:19px;padding:8px 0;border:0;white-space:nowrap}
-.tl{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.tl{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;scrollbar-width:none}.tl::-webkit-scrollbar{display:none}
 .ui{margin-inline-start:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .ui:hover{background:rgba(255,255,255,.12)}.ui:focus-visible{outline:3px solid var(--sun)}
 @media(max-width:700px){.tl{order:3;width:100%}.tabs .tl a{padding:10px 12px;font-size:15px}}
@@ -157,7 +157,7 @@ body{font-size:15.5px;letter-spacing:0}
 .tabs{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);box-shadow:none;border-bottom:1px solid var(--line)}
 .tabs .wrap{min-height:60px}
 .tabs a.logo{color:var(--ink);font-size:18px;letter-spacing:-.2px}
-.tabs a{color:var(--mut);font-weight:500;font-size:15px;padding:18px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a{color:var(--mut);font-weight:500;font-size:15px;padding:18px 14px;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .ui{border:1px solid var(--line);color:var(--ink);font-weight:500;border-radius:4px;min-height:34px}
