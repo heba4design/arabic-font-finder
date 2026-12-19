@@ -150,13 +150,80 @@ footer .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 footer .by{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
 footer .so{display:flex;gap:16px}
 footer .nt{font-size:13px;color:#c9cff5}
+
+/* ===== design: paper, ink, hairlines, one accent (after Fontshare / Google Fonts / 29LT / Typotheque) ===== */
+:root{--bg:light-dark(#f6f4ee,#121211);--ink:light-dark(#141413,#f1efe8);--mut:light-dark(#6b6960,#a19f95);--line:light-dark(#d9d5ca,#33322e);--card:light-dark(#ffffff,#1b1b19);--paper:#ffffff;--acc:#e5462b;--lap:var(--ink);--lap2:light-dark(#c4351c,#ff7a5c);--sun:var(--acc);--ok:light-dark(#1d7a4a,#6fd49c);--no:light-dark(#c4351c,#ff7a5c)}
+body{font-size:15.5px;letter-spacing:0}
+.tabs{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);box-shadow:none;border-bottom:1px solid var(--line)}
+.tabs .wrap{min-height:60px}
+.tabs a.logo{color:var(--ink);font-size:18px;letter-spacing:-.2px}
+.tabs a{color:var(--mut);font-weight:500;font-size:15px;padding:18px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.ui{border:1px solid var(--line);color:var(--ink);font-weight:500;border-radius:4px;min-height:34px}
+.ui:hover{background:var(--card)}
+main>section{margin-top:40px}
+h2,h2.sec{font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mut);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.drop{border:1px dashed var(--line);border-radius:4px;padding:6px;background:var(--bg)}
+#stage{border-radius:2px}
+.btn{border-radius:4px;font-weight:500;font-size:15px;background:transparent;border-color:var(--line)}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--ink);border-color:var(--ink);color:var(--bg);font-size:16px;font-weight:600;min-height:50px}
+.btn.go:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{border-style:dashed;color:var(--ink)}
+.seg{border-radius:4px;padding:3px;background:var(--bg)}
+.seg button{border-radius:3px;font-weight:500;font-size:15px;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+#txt,#mft,.dirbar input,.dirbar select{border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+#txt:focus,#mft:focus,.dirbar input:focus,.dirbar select:focus{border-color:var(--ink);outline:none}
+label{font-weight:500;color:var(--mut);font-size:14px}
+.prog{height:2px;border-radius:0}
+.prog i{background:var(--acc)}
+.vd,.vd.near,.vd.mid{background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid var(--ok);border-radius:4px;padding:18px 22px}
+.vd.near{border-inline-start-color:var(--mut)}.vd.mid{border-inline-start-color:#c98a00}
+.vd h2{font-size:24px;letter-spacing:-.2px;text-transform:none;color:var(--ink);border:0;padding:0;margin:0 0 4px}
+.vd p{color:var(--mut)}
+.else{border-top-color:var(--line)}
+.btn.sm{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.sm:hover{background:var(--bg);border-color:var(--ink)}
+.else a.btn.sm{color:var(--ink)}
+.best{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.best .nm{font-size:34px;letter-spacing:-.4px}
+.best .pc span{font-size:52px;font-weight:600;color:var(--ink);letter-spacing:-1px}
+.view .box,.card .im,.mfc .smp{background:var(--paper);border:0;border-radius:3px}
+.view .box{border:1px solid var(--line)}
+.card .im,.mfc .smp{border-bottom:1px solid var(--line);border-radius:0;margin:-10px -10px 0}
+.card,.mfc{overflow:hidden}
+.mfc .smp{margin:-10px -12px 0}
+.card,.fi{border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.card{padding:10px 10px 12px;transition:border-color .12s}
+.card:hover,.mfc:hover,.fi:hover{border-color:var(--ink)}
+.card.sel,.mfc[open]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.card .im{height:84px}
+.card canvas{max-height:64px}
+.card b{font-weight:600;font-size:14.5px}
+.card .pct{font-size:17px;font-weight:600;color:var(--ink)}
+.card.sel .pct{color:var(--acc)}
+.mfc{border-width:1px}
+.fi[open]{border-color:var(--ink)}
+.mfc .smp{color:#141413}
+.stats b{font-weight:600;letter-spacing:-.5px}
+footer{background:#141413;color:#d8d5cb}
+footer .nt{color:#9e9b91}
+footer a{color:#f6f4ee}
+footer a:hover{color:var(--acc)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,#stage:focus-visible,.card:focus-visible,a:focus-visible,.seg button:focus-visible,.ui:focus-visible,.fi summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.tabs .tl a{padding:12px 10px}.panel,.best{padding:16px}.best .pc span{font-size:42px}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="أقسام الموقع" data-en-al="Site sections"><div class="wrap">
-  <a class="logo" href="#find" aria-label="مكتشف الخطوط" data-en-al="Font Finder"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="none" stroke="#f2b705" stroke-width="3.5"/><path d="M26.5 26.5 L35 35" stroke="#f2b705" stroke-width="4.5" stroke-linecap="round"/><text x="17" y="23" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="17" fill="#fff">خ</text></svg><span data-en="Font Finder">مكتشف الخطوط</span></a>
+  <a class="logo" href="#find" aria-label="مكتشف الخطوط" data-en-al="Font Finder"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26.5 26.5 L35 35" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"/><text x="17" y="23" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="17" fill="currentColor">خ</text></svg><span data-en="Font Finder">مكتشف الخطوط</span></a>
   <div class="tl">
     <a href="#find" data-t="find" aria-current="page" data-en="Search by image">البحث بالصورة</a>
     <a href="#mine-fonts" data-t="mf" data-en="My fonts">خطوط جهازي</a>
@@ -980,7 +1047,7 @@ async function demo(){
   const en=LANG==='en',text=en?'Font Finder':'حروف عربية',fam=en?'Playfair Display':'Aref Ruqaa';
   const f=await gface(fam,700,text);
   const c=mk(1000,360),x=c.getContext('2d');
-  x.fillStyle=en?'#0f3d3a':'#6b1d2a';x.fillRect(0,0,1000,360);
+  x.fillStyle=en?'#141413':'#e5462b';x.fillRect(0,0,1000,360);
   x.fillStyle='#f4ead8';x.font='700 '+(en?130:150)+'px "'+(f||'serif')+'"';x.direction=en?'ltr':'rtl';x.textAlign='center';x.textBaseline='middle';
   x.fillText(text,500,175);
   setSource(c,1000,360);
